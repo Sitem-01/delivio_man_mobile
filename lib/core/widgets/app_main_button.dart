@@ -1,0 +1,60 @@
+
+import 'package:delivio_delivery_man/core/theming/colors.dart';
+import 'package:delivio_delivery_man/core/theming/styles.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class AppMainButton extends StatelessWidget {
+final double? borderRadius;
+  final Color? backgroundColor;
+  final double? horizontalPadding;
+  final double? verticalPadding;
+  final double? buttonWidth;
+  final double? buttonHeight;
+  final String buttonText;
+  final TextStyle ? textStyle;
+  final VoidCallback onPressed;
+  const AppMainButton({
+    super.key,
+    this.borderRadius,
+    this.backgroundColor,
+    this.horizontalPadding,
+    this.verticalPadding,
+    this.buttonHeight,
+    this.buttonWidth,
+    required this.buttonText,
+     this.textStyle,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      style: ButtonStyle(
+        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            side: const BorderSide( color: ColorsManager.primaryColor, width: 1.3),
+            borderRadius: BorderRadius.circular(borderRadius ?? 7.0),
+          ),
+        ),
+        backgroundColor: MaterialStatePropertyAll(
+          backgroundColor ?? ColorsManager.primaryColor,
+        ),
+        padding: MaterialStateProperty.all<EdgeInsets>(
+          EdgeInsets.symmetric(
+            horizontal: horizontalPadding?.w ?? 12.w,
+            vertical: verticalPadding?.h ?? 14.h,
+          ),
+        ),
+        fixedSize: MaterialStateProperty.all(
+          Size(buttonWidth?.w ?? double.maxFinite, buttonHeight ?? 50.h),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(
+        buttonText,
+        style:  textStyle ?? TextStyles.titleButton,
+      ),
+    );
+  }
+}
