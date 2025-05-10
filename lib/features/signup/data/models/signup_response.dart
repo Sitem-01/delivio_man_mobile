@@ -3,23 +3,38 @@ import 'package:json_annotation/json_annotation.dart';
 part 'signup_response.g.dart';
 
 @JsonSerializable()
-class SignupResponse {
-  final String id;
-  final String name;
-  final String email;
-  final String phone;
-  @JsonKey(name: 'profile_photo')
-  final String profilePhotoUrl;
-  final String token;
+class SignupErrorResponse {
+  final bool status;
+  final SignupErrorDetail error;
+  final SignupErrorMeta meta;
 
-  SignupResponse({
-    required this.id,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.profilePhotoUrl,
-    required this.token,
+  SignupErrorResponse({
+    required this.status,
+    required this.error,
+    required this.meta,
   });
 
-  factory SignupResponse.fromJson(Map<String, dynamic> json) => _$SignupResponseFromJson(json);
+  factory SignupErrorResponse.fromJson(Map<String, dynamic> json) =>
+      _$SignupErrorResponseFromJson(json);
+}
+
+@JsonSerializable()
+class SignupErrorDetail {
+  final String error;
+
+  SignupErrorDetail({required this.error});
+
+  factory SignupErrorDetail.fromJson(Map<String, dynamic> json) =>
+      _$SignupErrorDetailFromJson(json);
+}
+
+@JsonSerializable()
+class SignupErrorMeta {
+  final String message;
+  final int code;
+
+  SignupErrorMeta({required this.message, required this.code});
+
+  factory SignupErrorMeta.fromJson(Map<String, dynamic> json) =>
+      _$SignupErrorMetaFromJson(json);
 }

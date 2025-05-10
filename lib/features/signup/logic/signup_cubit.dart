@@ -12,12 +12,9 @@ class SignupCubit extends Cubit<SignupState> {
   final SignupRepo _signupRepo;
   final ImagePicker _picker = ImagePicker();
 
-
   SignupCubit(this._signupRepo) : super(const SignupState.initial());
 
-
-  TextEditingController firstNameController = TextEditingController();
-  TextEditingController lastNameController = TextEditingController();
+  TextEditingController fullNameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
@@ -30,7 +27,6 @@ class SignupCubit extends Cubit<SignupState> {
   final formKey = GlobalKey<FormState>();
 
   Future<void> pickImage() async {
-
     try {
       final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
       if (pickedFile != null) {
@@ -48,18 +44,21 @@ class SignupCubit extends Cubit<SignupState> {
     emit(const SignupState.loading());
 
     try {
+      final nameParts = fullNameController.text.trim().split(' ');
+      final firstName = nameParts.first;
+      final lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+
       final response = await _signupRepo.signup(
         SignupRequest(
-          firstName: firstNameController.text,
-          lastName: lastNameController.text,
+          firstName: firstName,
+          lastName: lastName,
           email: emailController.text,
           password: passwordController.text,
           phone: phoneController.text,
           languageCode: languageCodeController.text,
           countryCode: countryCodeController.text,
-          imageFile: _selectedImage,
-
-
+          profile: _selectedImage,
+          role: 'DELIVERY',
         ),
       );
 
@@ -75,6 +74,4 @@ class SignupCubit extends Cubit<SignupState> {
       emit(SignupState.error(error: e.toString()));
     }
   }
-
-
 }

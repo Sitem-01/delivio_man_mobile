@@ -9,7 +9,7 @@ abstract class ApiService {
   factory ApiService (Dio dio , {String baseUrl}) = _ApiService;
 
   @POST(ApiConstants.signup)
-  Future<SignupResponse> signup(@Body() SignupRequest signupRequest);
+  Future<SignupErrorResponse> signup(@Body() SignupRequest signupRequest);
   
-
+  
 }

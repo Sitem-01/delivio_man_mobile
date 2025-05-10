@@ -1,7 +1,8 @@
 import 'dart:io';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
+import 'package:delivio_delivery_man/features/signup/logic/signup_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeaderContainer extends StatefulWidget {
@@ -16,35 +17,20 @@ class HeaderContainer extends StatefulWidget {
 
 class _HeaderContainerState extends State<HeaderContainer> {
   File? _selectedImage;
-  final ImagePicker _picker = ImagePicker();
+  
 
   Future<void> pickImage() async {
-    try {
-      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-      if (pickedFile != null) {
-        final file = File(pickedFile.path);
-        const int maxSizeInMB = 6; // Limit 6 mo
-        final int fileSize = await file.length();
+    await context.read<SignupCubit>().pickImage();
+    setState(() {
+      _selectedImage = context.read<SignupCubit>().selectedImage;
+    });
+    
+  }
 
-        if (fileSize > maxSizeInMB * 1024 * 1024) {
-          // Image trop lourde
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("{max 6 Mo"),
-            ),
-          );
-          return;
-        }
-
-        setState(() {
-          _selectedImage = file;
-        });
-      }
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(" $e")),
-      );
-    }
+  @override
+  void initState() {
+    super.initState();
+    _selectedImage = context.read<SignupCubit>().selectedImage;
   }
 
   @override

@@ -6,6 +6,7 @@
   "langue_preferee": "Preferred language",
   "mot_de_passe": "Password",
   "connexion": "Login",
+  "inscription": "Signup",
   "remplir_champs": "Please fill in all fields!",
   "email_invalide": "Email is invalid",
   "chiffres_uniquement": "Please enter numbers only !",

@@ -22,7 +22,7 @@ mixin _$SignupState<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -31,7 +31,7 @@ mixin _$SignupState<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -40,7 +40,7 @@ mixin _$SignupState<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -134,7 +134,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) {
     return initial();
   }
@@ -146,7 +146,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) {
     return initial?.call();
   }
@@ -158,7 +158,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -254,7 +254,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) {
     return loading();
   }
@@ -266,7 +266,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) {
     return loading?.call();
   }
@@ -278,7 +278,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -401,7 +401,7 @@ class _$SuccessImpl<T> implements Success<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) {
     return success(data);
   }
@@ -413,7 +413,7 @@ class _$SuccessImpl<T> implements Success<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) {
     return success?.call(data);
   }
@@ -425,7 +425,7 @@ class _$SuccessImpl<T> implements Success<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -552,7 +552,7 @@ class _$ErrorImpl<T> implements Error<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) {
     return error(this.error);
   }
@@ -564,7 +564,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) {
     return error?.call(this.error);
   }
@@ -576,7 +576,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -641,7 +641,7 @@ abstract class _$$ImageUpdatedImplCopyWith<T, $Res> {
           $Res Function(_$ImageUpdatedImpl<T>) then) =
       __$$ImageUpdatedImplCopyWithImpl<T, $Res>;
   @useResult
-  $Res call({File? imageFile});
+  $Res call({File? profile});
 }
 
 /// @nodoc
@@ -655,12 +655,12 @@ class __$$ImageUpdatedImplCopyWithImpl<T, $Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? imageFile = freezed,
+    Object? profile = freezed,
   }) {
     return _then(_$ImageUpdatedImpl<T>(
-      freezed == imageFile
-          ? _value.imageFile
-          : imageFile // ignore: cast_nullable_to_non_nullable
+      freezed == profile
+          ? _value.profile
+          : profile // ignore: cast_nullable_to_non_nullable
               as File?,
     ));
   }
@@ -669,14 +669,14 @@ class __$$ImageUpdatedImplCopyWithImpl<T, $Res>
 /// @nodoc
 
 class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
-  const _$ImageUpdatedImpl(this.imageFile);
+  const _$ImageUpdatedImpl(this.profile);
 
   @override
-  final File? imageFile;
+  final File? profile;
 
   @override
   String toString() {
-    return 'SignupState<$T>.imageUpdated(imageFile: $imageFile)';
+    return 'SignupState<$T>.imageUpdated(profile: $profile)';
   }
 
   @override
@@ -684,12 +684,11 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ImageUpdatedImpl<T> &&
-            (identical(other.imageFile, imageFile) ||
-                other.imageFile == imageFile));
+            (identical(other.profile, profile) || other.profile == profile));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, imageFile);
+  int get hashCode => Object.hash(runtimeType, profile);
 
   @JsonKey(ignore: true)
   @override
@@ -705,9 +704,9 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     required TResult Function() loading,
     required TResult Function(T data) success,
     required TResult Function(String error) error,
-    required TResult Function(File? imageFile) imageUpdated,
+    required TResult Function(File? profile) imageUpdated,
   }) {
-    return imageUpdated(imageFile);
+    return imageUpdated(profile);
   }
 
   @override
@@ -717,9 +716,9 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     TResult? Function()? loading,
     TResult? Function(T data)? success,
     TResult? Function(String error)? error,
-    TResult? Function(File? imageFile)? imageUpdated,
+    TResult? Function(File? profile)? imageUpdated,
   }) {
-    return imageUpdated?.call(imageFile);
+    return imageUpdated?.call(profile);
   }
 
   @override
@@ -729,11 +728,11 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     TResult Function()? loading,
     TResult Function(T data)? success,
     TResult Function(String error)? error,
-    TResult Function(File? imageFile)? imageUpdated,
+    TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
     if (imageUpdated != null) {
-      return imageUpdated(imageFile);
+      return imageUpdated(profile);
     }
     return orElse();
   }
@@ -780,9 +779,9 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
 }
 
 abstract class ImageUpdated<T> implements SignupState<T> {
-  const factory ImageUpdated(final File? imageFile) = _$ImageUpdatedImpl<T>;
+  const factory ImageUpdated(final File? profile) = _$ImageUpdatedImpl<T>;
 
-  File? get imageFile;
+  File? get profile;
   @JsonKey(ignore: true)
   _$$ImageUpdatedImplCopyWith<T, _$ImageUpdatedImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;

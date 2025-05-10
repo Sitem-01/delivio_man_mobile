@@ -13,5 +13,5 @@ class SignupState<T> with _$SignupState<T> {
   const factory SignupState.error({required String error}) = Error;
  
 
-  const factory SignupState.imageUpdated(File? imageFile) = ImageUpdated;
+  const factory SignupState.imageUpdated(File? profile) = ImageUpdated;
 }

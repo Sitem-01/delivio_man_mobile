@@ -1,8 +1,3 @@
-
-
-
-
-
 import 'package:delivio_delivery_man/core/networking/api_result.dart';
 import 'package:delivio_delivery_man/core/networking/api_service.dart';
 import 'package:delivio_delivery_man/features/signup/data/models/signup_request.dart';
@@ -14,7 +9,7 @@ class SignupRepo {
   SignupRepo(this._apiService);
 
   /// Appelle la méthode multipart définie dans ApiService
-  Future<ApiResult<SignupResponse>> signup(SignupRequest req) async {
+  Future<ApiResult<SignupErrorResponse>> signup(SignupRequest req) async {
     try {
       final response = await _apiService.signup(req);
       return ApiResult.success(response);

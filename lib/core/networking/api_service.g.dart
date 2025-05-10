@@ -15,7 +15,7 @@ class _ApiService implements ApiService {
     this.errorLogger,
   }) {
     baseUrl ??=
-        'https://bb68-2c0f-f698-41c7-14de-4047-5a97-a87-36b1.ngrok-free.app/api/v1/';
+        'https://d1b4-2c0f-f698-41c7-14de-f97a-f648-537a-54a6.ngrok-free.app/api/v1/';
   }
 
   final Dio _dio;
@@ -25,13 +25,13 @@ class _ApiService implements ApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<SignupResponse> signup(SignupRequest signupRequest) async {
+  Future<SignupErrorResponse> signup(SignupRequest signupRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(signupRequest.toJson());
-    final _options = _setStreamType<SignupResponse>(Options(
+    final _options = _setStreamType<SignupErrorResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -48,9 +48,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late SignupResponse _value;
+    late SignupErrorResponse _value;
     try {
-      _value = SignupResponse.fromJson(_result.data!);
+      _value = SignupErrorResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

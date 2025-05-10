@@ -15,7 +15,8 @@ SignupRequest _$SignupRequestFromJson(Map<String, dynamic> json) =>
       languageCode: json['languageCode'] as String,
       lastName: json['lastName'] as String,
       countryCode: json['countryCode'] as String,
-      imageFile: SignupRequest._fileFromJson(json['imageFile'] as String?),
+      role: json['role'] as String,
+      profile: SignupRequest._fileFromJson(json['profile'] as String?),
     );
 
 Map<String, dynamic> _$SignupRequestToJson(SignupRequest instance) =>
@@ -27,5 +28,6 @@ Map<String, dynamic> _$SignupRequestToJson(SignupRequest instance) =>
       'languageCode': instance.languageCode,
       'countryCode': instance.countryCode,
       'phone': instance.phone,
-      'imageFile': SignupRequest._fileToJson(instance.imageFile),
+      'role': instance.role,
+      'profile': SignupRequest._fileToJson(instance.profile),
     };
