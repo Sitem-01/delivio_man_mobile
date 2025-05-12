@@ -6,6 +6,13 @@ import 'package:delivio_delivery_man/features/signup/ui/screens/signup_screen.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../features/localisation/logic/localisation_cubit.dart';
+import '../../features/localisation/ui/localisation_screen.dart';
+import '../../features/login/logic/login_cubit.dart';
+import '../../features/login/ui/screens/login_screen.dart';
+import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+import '../../features/splashScreen/splash_screen.dart';
+
 class AppRouter {
   Route generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -20,6 +27,28 @@ class AppRouter {
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
 
+
+      case Routes.splashScreen:
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
+
+      case Routes.onBoardingScreen:
+        return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+
+      case Routes.loginScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<LoginCubit>(),
+            child:  LoginScreen(),
+          ),
+        );
+
+      case Routes.localisationScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<LocalisationCubit>(),
+            child: const LocalisationScreen(),
+          ),
+        );
         
       default:
         return MaterialPageRoute(

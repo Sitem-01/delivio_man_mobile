@@ -63,19 +63,100 @@
   "signaler_probleme": "Signaler un problème",
   "cooldown_wait_text": "seconds, plural, one Veuillez patienter 1 seconde avant de demander un nouveau code de vérification.Veuillez patienter secondes avant de demander un nouveau code de vérification",
   "signaler_probleme_user": "Quel est votre problème ?",
-  "livraison_en_retard": "Livraison en retard",
-  "comportement_du_livreur": "Comportement du livreur",
-  "qualite_des_repas": "Qualité des repas",
-  "portions_insuffisantes": "Portions insuffisantes",
-  "commande_incomplete": "Commande incomplète",
-  "autre": "Autre",
+
+
+
+
+  "ajouter_une_image_description": "Ajouter une image (optionnel)",
+
+  "reclamation_envoyee_description": "Votre réclamation a bien été envoyée !\nNous l’examinerons et vous contacterons dans les plus brefs délais.",
+  "ok": "OK",
+  "bienvenue_chez_le_qg": "Bienvenue chez le QG,",
+  "qu_est_ce_qui_vous_ferait_plaisir": "Qu’est ce qui vous ferez plaisir ?",
+  "recherche_hint": "Recherche",
+  "categories": "Catégories",
+  "offre_de_semaine": "Offre de semaine",
+  "notification_tap": "Notification tapée !",
+  "aucune_notification": "Aucune notification",
+  "commande_confirmee": "Commande confirmée",
+  "commande_description": "Le restaurant a accepté votre commande et prépare votre repas",
+  "erreur": "Erreur :",
+  "ajouter_un_produit": "Ajouter un produit",
+  "produit_ajoute": "Produit ajouté !",
+  "ajouter_produit": "Ajouter Produit",
+  "panier_vide": "Votre panier est vide.",
+  "panier": "Panier",
+  "prix": "Prix :",
+  "livraison": "Livraison :",
+  "total": "Total :",
+  "commander": "Commander",
+  "aucune_commande_archivee": "Aucune commande archivée.",
+  "toutes": "Toutes",
+
+  "aucune_commande_en_cours": "Aucune commande en cours.",
+  "commande_en_cours": "Commande en cours",
+
+  "comment_evalueriez_votre_experience": "Comment évalueriez vous votre expérience avec ce restaurant ?",
+  "voulez_vous_confirmer_votre_evaluation": "Voulez-vous confirmer votre évaluation ?",
+  "confirmer": "Confirmer",
+  "annuler": "Annuler",
+  "fast_food_prefere": "Fast Food préférés",
+  "aucun_fast_food_favori": "Aucun fast food favori pour le moment",
+  "restaurants_prefere": "Restaurants préférés",
+  "aucun_restaurant_favori": "Aucun restaurant favori pour le moment",
+  "erreur_listener": "🚨 Erreur dans listener:",
+  "activer_localisation": "Activer la localisation",
+  "permission_localisation_message": "Cette fonctionnalité nécessite l'accès à votre position. Veuillez activer la localisation pour continuer.",
+  "fermer": "Fermer",
+  "aucun_menu_disponible": "Aucun menu disponible",
+  "ajouter_au_panier": "Ajouter au panier",
+  "erreur_chargement_produit": "Erreur de chargement du produit.",
+  "chargement": "Chargement...",
+  "enregistrer_les_modifications": "Enregistrer les modifications",
+  "abandonner_les_modifications": "Abandonner les modifications",
+  "deconnexion": "Déconnexion",
+  "supprimer_le_compte": "Supprimer le compte",
+  "confirmer_suppression_compte": "Confirmer la suppression de votre compte ?",
+  "supprimer": "Supprimer",
+  "reclamation_envoyee": "Réclamation envoyée",
+  "reclamation_envoyee_message": "Votre réclamation a bien été envoyée !\nNous l’examinerons et vous contacterons dans les plus brefs délais.",
+  "signaler_un_probleme": "Signaler un problème",
+  "quel_est_votre_probleme": "Quel est votre problème,",
   "selectionner_un_probleme": "Veuillez sélectionner au moins un problème.",
   "galerie": "Galerie",
   "camera": "Caméra",
   "ajouter_un_commentaire": "Ajouter un commentaire",
   "ajouter_une_image": "Ajouter une image",
-  "ajouter_une_image_description": "Ajouter une image (optionnel)",
-  "reclamation_envoyee": "Votre réclamation a bien été envoyée !",
-  "reclamation_envoyee_description": "Votre réclamation a bien été envoyée !\nNous l’examinerons et vous contacterons dans les plus brefs délais.",
-  "ok": "OK"
+  "cliquer_ajouter_image": "Cliquez pour ajouter une image",
+  "livraison_en_retard": "Livraison en retard",
+  "comportement_livreur": "Comportement du livreur",
+  "qualite_repas": "Qualité des repas",
+  "portions_insuffisantes": "Portions insuffisantes",
+  "commande_incomplete": "Commande incomplète",
+  "autre": "Autre",
+  "wait": "Veuillez patienter",
+  "aucun_restaurant_proche": "Oops ! Aucun restaurant proche de votre adresse répertorié sur Delivio",
+  "ressayer": "Réssayer",
+  "mon_profil": "Mon profil",
+  "commandes": "Commandes",
+  "favoris": "Favoris",
+
+  "retirer_restaurant_favoris": "Voulez-vous retirer le restaurant" ,
+  "from_favoris":"de votre liste des favoris ?",
+  "retirer": "Retirer",
+  "ferme": "fermé",
+  "aucune_note": "Aucune note",
+  "erreur_chargement_menu": "Erreur de chargement du menu"
+
+
+
+
+
+
+
+
+
+
+
+
 }

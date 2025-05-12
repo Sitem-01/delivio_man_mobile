@@ -3,6 +3,9 @@ import 'package:delivio_delivery_man/features/signup/data/models/signup_request.
 import 'package:delivio_delivery_man/features/signup/data/models/signup_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+
+import '../../features/login/data/models/login_request.dart';
+import '../../features/login/data/models/login_response.dart';
 part 'api_service.g.dart';
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
 abstract class ApiService {
@@ -10,6 +13,8 @@ abstract class ApiService {
 
   @POST(ApiConstants.signup)
   Future<SignupResponse> signup(@Body() SignupRequest signupRequest);
-  
+
+  @POST(ApiConstants.login)
+  Future<LoginResponse> login(@Body() LoginRequest loginRequest);
 
 }
