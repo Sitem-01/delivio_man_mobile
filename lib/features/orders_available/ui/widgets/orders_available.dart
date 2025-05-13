@@ -6,6 +6,7 @@ import 'package:delivio_delivery_man/features/orders_available/logic/orders_stat
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:delivio_delivery_man/features/orders_available/ui/widgets/orders_shimmer.dart';
 
 class OrdersApp extends StatefulWidget {
   const OrdersApp({super.key});
@@ -39,10 +40,13 @@ class _OrdersAppState extends State<OrdersApp> {
               builder: (context, state) {
                 return state.when(
                   initial: () => const SizedBox.shrink(),
-                  loading: () => const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(20.0),
-                      child: CircularProgressIndicator(),
+                  loading: () => Column(
+                    children: List.generate(
+                      5,
+                      (index) => Padding(
+                        padding: EdgeInsets.only(bottom: 15.h),
+                        child: const RestaurantCardShimmer(),
+                      ),
                     ),
                   ),
                   error: (message) => Center(
@@ -94,9 +98,11 @@ class _OrdersAppState extends State<OrdersApp> {
 
                         return RestaurantCard(
                           imageUrl: restaurant.restaurantLogo ?? '',
-                          name: restaurant.restaurantName ?? 'Nom non disponible',
+                          name:
+                              restaurant.restaurantName ?? 'Nom non disponible',
                           address: order.address,
-                          deliveryTime: '${restaurant.approximateDeliveryTime ?? 0} min',
+                          deliveryTime:
+                              '${restaurant.approximateDeliveryTime ?? 0} min',
                           price: '${order.totalAmount.toStringAsFixed(2)} €',
                           onPressed: () {
                             // TODO: Add navigation to order details
