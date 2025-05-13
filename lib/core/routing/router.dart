@@ -4,6 +4,8 @@ import 'package:delivio_delivery_man/features/localisation/logic/localisation_cu
 import 'package:delivio_delivery_man/features/localisation/ui/localisation_screen.dart';
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
 import 'package:delivio_delivery_man/features/orders_available/ui/screens/orders_available_screen.dart';
+import 'package:delivio_delivery_man/features/profile/logic/profile_cubit.dart';
+import 'package:delivio_delivery_man/features/profile/ui/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,6 +30,13 @@ class AppRouter {
             child: const OrdersAvailableScreen(),
           ),
         );
+      
+      case Routes.profileScreen:
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                  create: (context) => getIt<ProfileCubit>(),
+                  child: const ProfileScreen(),
+                ));
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

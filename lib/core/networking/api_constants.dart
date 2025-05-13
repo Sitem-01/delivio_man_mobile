@@ -4,4 +4,12 @@ class ApiConstants {
   static const String signup = 'delivery-man/signup';
   static const String language = "/language";
   static const String allOrders = "delivery-man/get-commands";
+
+
+  static const String getUserData = "delivery-man/get-delivery-man";
+  static const String updateAllData = "client/update";
+  static const String updatePhone = "client/update-phone";
+  static const String updateProfileImage = "client/update-profile-image";
+  static const String deleteUser = "client/delete";
+  static const String logout = "client/logout";
 }
