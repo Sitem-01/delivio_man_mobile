@@ -3,4 +3,5 @@ class ApiConstants {
   
   static const String signup = 'delivery-man/signup';
   static const String language = "/language";
+  static const String allOrders = "delivery-man/get-commands";
 }
