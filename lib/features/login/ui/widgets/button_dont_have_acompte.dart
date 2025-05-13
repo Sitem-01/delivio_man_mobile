@@ -17,67 +17,60 @@ import '../../../signup/ui/screens/signup_screen.dart';
 
 class ButtonDontHaveAcompte extends StatelessWidget {
   final VoidCallback onPressed;
-  const ButtonDontHaveAcompte({super.key, required this.onPressed});
+  final int role;
+  const ButtonDontHaveAcompte({super.key, required this.onPressed,required this.role,});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-
-        AppMainButton(buttonText: S.of(context).connexion, onPressed: onPressed),
-        verticalSpace(20) , 
-
-      Text.rich(
-          TextSpan(
-        text: S.of(context).pas_de_compte,
-        style:TextStyles.emailPassword.copyWith(fontSize: 9 , fontWeight: FontWeightHelper.regular) ,
-        children: [
-
-          WidgetSpan(
-            child: GestureDetector(
-              onTap: () {
-                Navigator.of(context).push(MaterialPageRoute(
-                  builder: (context) => BlocProvider(
-                    create: (_) => SignupCubit(
-                      SignupRepo(
-                        ApiService(
-                          Dio()..options.baseUrl = ApiConstants.apiBaseUrl,
+        AppMainButton(
+          buttonText: S.of(context).connexion,
+          onPressed: onPressed,
+        ),
+        verticalSpace(20),
+        if (role != 1) // 👈 Seulement si le rôle n'est pas 1
+          Text.rich(
+            TextSpan(
+              text: S.of(context).pas_de_compte,
+              style: TextStyles.emailPassword.copyWith(
+                fontSize: 9,
+                fontWeight: FontWeightHelper.regular,
+              ),
+              children: [
+                WidgetSpan(
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => BlocProvider(
+                          create: (_) => SignupCubit(
+                            SignupRepo(
+                              ApiService(
+                                Dio()..options.baseUrl = ApiConstants.apiBaseUrl,
+                              ),
+                            ),
+                          ),
+                          child: const SignupScreen(),
                         ),
+                      ));
+                    },
+                    child: Text(
+                      S.of(context).creer_compte,
+                      style: TextStyles.emailPassword.copyWith(
+                        fontSize: 10,
+                        fontWeight: FontWeightHelper.medium,
+                        color: ColorsManager.primaryColorDark,
                       ),
                     ),
-                    child: const SignupScreen(),
                   ),
-                ));
-
-
-
-              },
-              child: Text(
-                S.of(context).creer_compte,
-                style: TextStyles.emailPassword.copyWith(
-                  fontSize: 10,
-                  fontWeight: FontWeightHelper.medium,
-                  color:  ColorsManager.primaryColorDark,
                 ),
-              ),
+              ],
             ),
-          ),
-
-
-
-
-     
-
-
-        ]
-
-      ),
-    ),
-
-        
-     
-
+          )
+        else
+          const SizedBox(), // 👈 ou tu peux afficher un autre message ici
       ],
     );
   }
+
 }

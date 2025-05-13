@@ -11,7 +11,10 @@ import '../../features/localisation/ui/localisation_screen.dart';
 import '../../features/login/logic/login_cubit.dart';
 import '../../features/login/ui/screens/login_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+
 import '../../features/splashScreen/splash_screen.dart';
+import '../../features/user_choice/ui/screens/user_choice_screen.dart';
+import '../../features/user_choice/ui/screens/user_choice_screen.dart';
 
 class AppRouter {
   Route generateRoute(RouteSettings settings) {
@@ -49,6 +52,9 @@ class AppRouter {
             child: const LocalisationScreen(),
           ),
         );
+
+      case Routes.UserChoiceScreen:
+        return MaterialPageRoute(builder: (_) => const UserChoiceScreen());
         
       default:
         return MaterialPageRoute(

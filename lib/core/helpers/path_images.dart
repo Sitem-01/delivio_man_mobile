@@ -36,4 +36,7 @@ class PathImages {
   static const PenEdit = '$pathImagePng/pen_edit.png';
   static const pathLogoContainer = '$pathImagePng/logocontainer.png';
   static const pathBackbuttonblack = '$pathImagePng/backbuttonblack.png';
+  static const pathlogochoice = '$pathImagePng/group.png';
+  static const pathchoiceone = '$pathImagePng/choix1.png';
+  static const pathchoicetwo = '$pathImagePng/choix2.png';
 }

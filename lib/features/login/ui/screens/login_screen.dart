@@ -8,26 +8,41 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 
+import '../../../../core/helpers/shared_preference_helper.dart';
 import '../../logic/login_cubit.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
   final _formKey = GlobalKey<FormState>();
+  int role = SharedPreferencesHelper().getInt('user_role') ?? 0;
+
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: BlocListener<LoginCubit, LoginState>(
-          listener: (context, state) {
+          listener: (context, state) async {
             if (state is Success) {
-              Navigator.pushReplacementNamed(context, '/localisationScreen');
+              final prefs = SharedPreferencesHelper();
+              final int? role = prefs.getInt('user_role');
+
+              if (role == 1) {
+                Navigator.pushReplacementNamed(context, '/ordersScreen');
+              } else if (role == 2) {
+                Navigator.pushReplacementNamed(context, '/localisationScreen');
+              } else {
+                // Par défaut si role est nul ou autre chose
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Rôle inconnu ou non défini")),
+                );
+              }
             } else if (state is Error) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(state.error)),
               );
-              //context.read<LoginCubit>().resetState(); // Reset state
             }
           },
           child: SingleChildScrollView(
@@ -43,6 +58,7 @@ class LoginScreen extends StatelessWidget {
                     verticalSpace(20),
                     ButtonDontHaveAcompte(
                       onPressed: () => validateThenLogin(context),
+                      role: role,
                     ),
                   ],
                 ),

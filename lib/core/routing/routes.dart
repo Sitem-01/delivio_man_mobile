@@ -26,4 +26,6 @@ class Routes {
   static const String notificationScreen = "/notificationScreen" ;
   static const String menuScreen = "/menuScreen" ;
 
+  static const String UserChoiceScreen = "/UserChoiceScreen" ;
+
 }
