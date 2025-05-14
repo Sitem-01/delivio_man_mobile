@@ -6,6 +6,9 @@ part 'user_data.g.dart';
 class UserData {
   final int? id;
 
+  @JsonKey(name: "username")
+  final String? username;
+
   @JsonKey(name: "first_name")
   final String? firstName;
 
@@ -33,6 +36,7 @@ class UserData {
 
   UserData({
     this.id,
+    this.username,
     this.firstName,
     this.lastName,
     this.email,

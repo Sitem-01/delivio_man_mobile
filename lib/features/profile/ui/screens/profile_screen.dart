@@ -36,7 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onBackPressed: () => context.pop(),
                 onProfileTap: () => context.pop(),
               ),
-              verticalSpace(10),
+              verticalSpace(30.h),
               Column(
                 children: [
                   Padding(
@@ -47,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           return const Center(
                               child: CircularProgressIndicator());
                         } else if (state is Success) {
-                          return ProfileEditForm();
+                          return const ProfileEditForm();
                         } else if (state is Error) {
                           return Center(child: Text('Erreur: ${state.error}'));
                         } else {

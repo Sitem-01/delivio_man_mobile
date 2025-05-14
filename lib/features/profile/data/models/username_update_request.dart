@@ -1,0 +1,18 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'username_update_request.g.dart';
+
+@JsonSerializable()
+class UsernameUpdateRequest {
+  @JsonKey(name: 'username')
+  final String username;
+
+  UsernameUpdateRequest({
+    required this.username,
+  });
+
+  factory UsernameUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      _$UsernameUpdateRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UsernameUpdateRequestToJson(this);
+}

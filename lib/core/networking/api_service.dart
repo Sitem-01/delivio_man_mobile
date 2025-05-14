@@ -1,10 +1,11 @@
 import 'package:delivio_delivery_man/core/networking/api_constants.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/model/orders_request.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/model/orders_response.dart';
+import 'package:delivio_delivery_man/features/profile/data/models/email_update_request.dart';
+import 'package:delivio_delivery_man/features/profile/data/models/password_update_request.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/phone_update_request.dart';
-import 'package:delivio_delivery_man/features/profile/data/models/profile_update_request.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/profile_update_response.dart';
-import 'package:delivio_delivery_man/features/profile/data/models/user_profile_response.dart';
+import 'package:delivio_delivery_man/features/profile/data/models/username_update_request.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:retrofit/retrofit.dart' as retrofit;
@@ -17,7 +18,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QxIiwiZW1haWwiOiJ0ZXN0OTBAdGVzdC5jb20iLCJpYXQiOjE3NDUzMzI5MzN9.RZrg42Wkvr2VvEeTGfpbLa5GugkFFoi-8x_JLnJifI8',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
   })
   //get all orders
   @GET(ApiConstants.allOrders)
@@ -25,30 +26,51 @@ abstract class ApiService {
     @Body() OrdersRequest ordersRequest,
   );
 
-  
-  @retrofit.GET(ApiConstants.getUserData)
+  //get user data
+  @GET(ApiConstants.getUserData)
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3QxIiwiZW1haWwiOiJ0ZXN0OTBAdGVzdC5jb20iLCJpYXQiOjE3NDUzMzI5MzN9.RZrg42Wkvr2VvEeTGfpbLa5GugkFFoi-8x_JLnJifI8',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjM0MDQyLCJleHAiOjE3NDcyMzc2NDJ9.fE8Cfxe6o3_QFREb9wMX6ckAF00f77RP2KFevh_1dxg',
   })
-  Future<UserProfileResponse> getUserProfile();
+  Future<ProfileResponse> getUserData();
 
-  
-  // Logout user
-  @POST(ApiConstants.logout)
-  Future<void> logout();
 
-  // Delete user account
-  @DELETE(ApiConstants.deleteUser)
-  Future<void> deleteUserAccount();
+  //update password
+  @PUT(ApiConstants.updatePassword)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization':
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+  })
+  Future<ProfileResponse> updatePassword(
+    @Body() PasswordUpdateRequest request,
+  );
 
-  @POST(ApiConstants.updateProfileImage)
-  Future<ProfileResponse> updateProfileImage(@Body() FormData formData);
-
-  @PUT(ApiConstants.updateAllData)
-  Future<ProfileResponse> updateUserProfile(
-      @Body() ProfileUpdateRequest request);
+  //update phone
   @PUT(ApiConstants.updatePhone)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization':
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+  })
   Future<ProfileResponse> updatePhoneNumber(@Body() PhoneUpdateRequest request);
+
+  //update username
+  @PUT(ApiConstants.updateUsername)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization':
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+  })
+  Future<ProfileResponse> updateUsername(@Body() UsernameUpdateRequest request);
+
+  //update email
+  @PUT(ApiConstants.updateEmail)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization':
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+  })
+  Future<ProfileResponse> updateEmail(@Body() EmailUpdateRequest request);
 }

@@ -1,4 +1,3 @@
-
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
 import 'package:delivio_delivery_man/core/widgets/app_main_card.dart';
@@ -7,7 +6,6 @@ import 'package:delivio_delivery_man/features/profile/logic/profile_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 
 class MainHeaderContainer extends StatelessWidget {
   const MainHeaderContainer({
@@ -25,13 +23,13 @@ class MainHeaderContainer extends StatelessWidget {
       onBackPressed: onBackPressed,
       child: SizedBox(
         width: double.infinity,
-        height: 320.h,
+        height: 280.h,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             Positioned(
               top: 180.h,
-              left: 157.w,
+              left: 36.w,
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -43,7 +41,8 @@ class MainHeaderContainer extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: ColorsManager.white,
-                        border: Border.all(color: ColorsManager.white, width: 3),
+                        border:
+                            Border.all(color: ColorsManager.white, width: 3),
                       ),
                       child: ClipOval(
                         child: BlocBuilder<ProfileCubit, ProfileState>(
@@ -54,17 +53,19 @@ class MainHeaderContainer extends StatelessWidget {
                             }
                             return imageUrl != null
                                 ? Image.network(
-                              imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) => Image.asset(
-                                "assets/images/png/profil_image.png",
-                                fit: BoxFit.cover,
-                              ),
-                            )
+                                    imageUrl,
+                                    fit: BoxFit.cover,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset(
+                                      "assets/images/png/profil_image.png",
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
                                 : Image.asset(
-                              "assets/images/png/profil_image.png",
-                              fit: BoxFit.cover,
-                            );
+                                    "assets/images/png/profil_image.png",
+                                    fit: BoxFit.cover,
+                                  );
                           },
                         ),
                       ),
@@ -94,22 +95,27 @@ class MainHeaderContainer extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: 271.h,
-              left: 150.w,
+              top: 260.h,
+              left: 28.w,
               child: Container(
                 width: 96.w,
                 height: 24.h,
                 alignment: Alignment.center,
                 child: BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
-                    String username = 'Chargement...'; // Modification : Valeur par défaut modifiée pour plus de clarté
+                    final profileCubit = context.read<ProfileCubit>();
+                    String username = 'Chargement...';
+
                     if (state is Success && state.data != null) {
-                      username = '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}';
-                    }
-                    // Modification : Ajout de la gestion de l'état Error pour une meilleure expérience utilisateur
-                    else if (state is Error) {
+                      // Get full name from cubit's controller
+                      username = profileCubit.fullNameController.text.isNotEmpty
+                          ? profileCubit.fullNameController.text
+                          : '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}'
+                              .trim();
+                    } else if (state is Error) {
                       username = 'Erreur';
                     }
+
                     return Text(
                       username,
                       style: TextStyles.titleDescription.copyWith(

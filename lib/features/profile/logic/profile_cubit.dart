@@ -2,65 +2,92 @@ import 'package:bloc/bloc.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/user_data.dart';
 import 'package:delivio_delivery_man/features/profile/data/repo/profile_repo.dart';
 import 'package:delivio_delivery_man/features/profile/logic/profile_state.dart';
-
 import 'package:flutter/material.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
   final ProfileRepository _profileRepository;
   final formKey = GlobalKey<FormState>();
-  final firstNameController = TextEditingController();
-  final lastNameController = TextEditingController();
+  final fullNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
-  final languageCodeController = TextEditingController();
-  final passwordController = TextEditingController();
-
   String countryCode = 'TN';
   UserData? currentUser;
   String? profileImagePath;
+  bool _isLoading = false;
 
   ProfileCubit(this._profileRepository) : super(const ProfileState.initial());
 
-  @override
-  Future<void> close() {
-    firstNameController.dispose();
-    lastNameController.dispose();
-    emailController.dispose();
-    phoneController.dispose();
-    languageCodeController.dispose();
-    passwordController.dispose();
-    return super.close();
-  }
-
-  void updateCountryCode(String code) {
-    countryCode = code;
-  }
-
   Future<void> loadUserProfile() async {
-    try {
-      emit(ProfileState.loading());
-      final user = await _profileRepository.getUserProfile();
+  // Prevent multiple simultaneous loading requests
+  if (_isLoading || state is Loading) return;
 
-      user.when(success: (data) {
-        currentUser = data; // Assigner les données de l'utilisateur
-        // Assurer que les contrôleurs sont bien remplis
-        firstNameController.text = currentUser?.firstName ?? '';
-        lastNameController.text = currentUser?.lastName ?? '';
-        emailController.text = currentUser?.email ?? '';
-        phoneController.text = currentUser?.phone ?? '';
-        languageCodeController.text = 'fr';
-        // Ajout de logs pour vérifier les valeurs des contrôleurs
-        print("firstNameController.text: ${currentUser?.firstName}");
-        print("lastNameController.text: ${lastNameController.text}");
-        print("emailController.text: ${emailController.text}");
-        print("phoneController.text: ${phoneController.text}");
+  try {
+    _isLoading = true;
+    emit(const ProfileState.loading());
+    final result = await _profileRepository.getUserData();
 
-        emit(ProfileState.success(data));
-            }, failure: (error) {
+    result.when(
+      success: (userData) {
+        currentUser = userData;
+        fullNameController.text = userData.username ?? '';
+        emailController.text = userData.email ?? '';
+        phoneController.text = userData.phone ?? '';
+        emit(ProfileState.success(userData));
+      },
+      failure: (error) {
         emit(ProfileState.error(error: error));
-      });
+      },
+    );
+  } catch (e) {
+    emit(ProfileState.error(error: e.toString()));
+  } finally {
+    _isLoading = false;
+  }
+}
+
+
+  Future<void> updateUsername(String newUsername) async {
+    try {
+      emit(const ProfileState.loading());
+      final updatedUser = await _profileRepository.updateUsername(newUsername);
+      currentUser = updatedUser;
+      fullNameController.text = updatedUser.username ?? '';
+      emit(ProfileState.success(updatedUser));
     } catch (e) {
       emit(ProfileState.error(error: e.toString()));
     }
+  }
+
+  Future<void> updateEmail(String newEmail) async {
+    try {
+      emit(const ProfileState.loading());
+      final updatedUser = await _profileRepository.updateEmail(newEmail);
+      currentUser = updatedUser;
+      emailController.text = newEmail;
+      emit(ProfileState.success(updatedUser));
+    } catch (e) {
+      emit(ProfileState.error(error: e.toString()));
+    }
+  }
+
+  Future<void> updatePhoneNumber(String phoneNumber) async {
+    try {
+      emit(const ProfileState.loading());
+      final updatedUser =
+          await _profileRepository.updatePhoneNumber(phoneNumber, countryCode);
+      currentUser = updatedUser;
+      phoneController.text = phoneNumber;
+      emit(ProfileState.success(updatedUser));
+    } catch (e) {
+      emit(ProfileState.error(error: e.toString()));
+    }
+  }
+
+  @override
+  Future<void> close() {
+    fullNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    return super.close();
   }
 }
