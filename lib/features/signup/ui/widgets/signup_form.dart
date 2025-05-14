@@ -63,7 +63,7 @@ class _SignupFormState extends State<SignupForm> {
           ),
           verticalSpace(7),
           AppTextFormField(
-            controller: signupCubit.fullNameController,
+            controller: context.read<SignupCubit>().firstNameController,
             enabled: true,
             colorEnabledBorder: ColorsManager.white,
             decoration: const InputDecoration(

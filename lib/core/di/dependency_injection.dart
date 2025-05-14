@@ -11,6 +11,9 @@ Future<void> setupGetIt() async {
   Dio dio = DioFactory.getDio();
   getIt.registerLazySingleton(() => ApiService(dio));
 
-  getIt.registerLazySingleton(() => SignupRepo(getIt()));
-  getIt.registerFactory(() => SignupCubit(getIt()));
+   getIt.registerLazySingleton<Dio>(() => Dio());
+
+  // Enregistrement du repository et du cubit
+  getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
+  getIt.registerFactory(() => SignupCubit(getIt<SignupRepo>()));
 }
