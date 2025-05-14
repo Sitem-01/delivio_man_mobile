@@ -71,7 +71,7 @@ class _ApiService implements ApiService {
     final _headers = <String, dynamic>{
       r'Content-Type': 'application/json',
       r'Authorization':
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjM0MDQyLCJleHAiOjE3NDcyMzc2NDJ9.fE8Cfxe6o3_QFREb9wMX6ckAF00f77RP2KFevh_1dxg',
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjM3NDI5LCJleHAiOjE3NDcyNDEwMjl9.3uokSqt-PjFy0iiqAq4lm-pgnSqGdQty2Qb3qwVp-tM',
     };
     _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
