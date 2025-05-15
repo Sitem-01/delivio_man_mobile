@@ -10,6 +10,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   final fullNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
   String countryCode = 'TN';
   UserData? currentUser;
   String? profileImagePath;
@@ -18,33 +19,32 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(this._profileRepository) : super(const ProfileState.initial());
 
   Future<void> loadUserProfile() async {
-  // Prevent multiple simultaneous loading requests
-  if (_isLoading || state is Loading) return;
+    // Prevent multiple simultaneous loading requests
+    if (_isLoading || state is Loading) return;
 
-  try {
-    _isLoading = true;
-    emit(const ProfileState.loading());
-    final result = await _profileRepository.getUserData();
+    try {
+      _isLoading = true;
+      emit(const ProfileState.loading());
+      final result = await _profileRepository.getUserData();
 
-    result.when(
-      success: (userData) {
-        currentUser = userData;
-        fullNameController.text = userData.username ?? '';
-        emailController.text = userData.email ?? '';
-        phoneController.text = userData.phone ?? '';
-        emit(ProfileState.success(userData));
-      },
-      failure: (error) {
-        emit(ProfileState.error(error: error));
-      },
-    );
-  } catch (e) {
-    emit(ProfileState.error(error: e.toString()));
-  } finally {
-    _isLoading = false;
+      result.when(
+        success: (userData) {
+          currentUser = userData;
+          fullNameController.text = userData.username ?? '';
+          emailController.text = userData.email ?? '';
+          phoneController.text = userData.phone ?? '';
+          emit(ProfileState.success(userData));
+        },
+        failure: (error) {
+          emit(ProfileState.error(error: error));
+        },
+      );
+    } catch (e) {
+      emit(ProfileState.error(error: e.toString()));
+    } finally {
+      _isLoading = false;
+    }
   }
-}
-
 
   Future<void> updateUsername(String newUsername) async {
     try {
@@ -70,7 +70,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  Future<void> updatePhoneNumber(String phoneNumber) async {
+  Future<void> updatePhoneNumber(String phoneNumber, String countryCode) async {
     try {
       emit(const ProfileState.loading());
       final updatedUser =
@@ -83,11 +83,32 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
+  Future<void> updatePassword({
+  required String oldPassword,
+  required String newPassword,
+}) async {
+  try {
+    emit(const ProfileState.passwordUpdateLoading());
+    final updatedUser = await _profileRepository.updatePassword(
+      oldPassword: oldPassword,
+      newPassword: newPassword,
+    );
+    emit(const ProfileState.passwordUpdateSuccess());
+  } catch (e) {
+    emit(ProfileState.passwordUpdateError(error: e.toString()));
+  }
+}
+
+  void updateCountryCode(String code) {
+    countryCode = code;
+  }
+
   @override
   Future<void> close() {
     fullNameController.dispose();
     emailController.dispose();
     phoneController.dispose();
+    passwordController.dispose();
     return super.close();
   }
 }

@@ -18,7 +18,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzAwNzM2LCJleHAiOjE3NDczMDQzMzZ9.Ix2xwFf_O71Tru7kzyEq7gqylcQKAwi7zWiSfDki8uM',
   })
   //get all orders
   @GET(ApiConstants.allOrders)
@@ -31,46 +31,46 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjM3NDI5LCJleHAiOjE3NDcyNDEwMjl9.3uokSqt-PjFy0iiqAq4lm-pgnSqGdQty2Qb3qwVp-tM',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzExODM2LCJleHAiOjE3NDczMTU0MzZ9.lVtCxyxhd5-TeVANQOnp-VQf5BkGP6QKmseduRh2J_g',
   })
   Future<ProfileResponse> getUserData();
 
 
   //update password
-  @PUT(ApiConstants.updatePassword)
+  @PATCH(ApiConstants.updatePassword)
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzA0NTA1LCJleHAiOjE3NDczMDgxMDV9.xy_TzSJu-FMPGecdobuh1wRt3a9Wzf9kjRph_MI2SlI',
   })
   Future<ProfileResponse> updatePassword(
     @Body() PasswordUpdateRequest request,
   );
 
   //update phone
-  @PUT(ApiConstants.updatePhone)
+  @PATCH(ApiConstants.updatePhone)
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzAwNzM2LCJleHAiOjE3NDczMDQzMzZ9.Ix2xwFf_O71Tru7kzyEq7gqylcQKAwi7zWiSfDki8uM',
   })
   Future<ProfileResponse> updatePhoneNumber(@Body() PhoneUpdateRequest request);
 
   //update username
-  @PUT(ApiConstants.updateUsername)
+  @PATCH(ApiConstants.updateUsername)
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzAwNzM2LCJleHAiOjE3NDczMDQzMzZ9.Ix2xwFf_O71Tru7kzyEq7gqylcQKAwi7zWiSfDki8uM',
   })
   Future<ProfileResponse> updateUsername(@Body() UsernameUpdateRequest request);
 
   //update email
-  @PUT(ApiConstants.updateEmail)
+  @PATCH(ApiConstants.updateEmail)
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MjI5OTA5LCJleHAiOjE3NDcyMzM1MDl9.b6n9a8Ap76b9T8jBrdQatraeXA_OwgQTuRTS1ihcJMo',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzA4MDM2LCJleHAiOjE3NDczMTE2MzZ9.IAka76urfhpif95nYxVDG0aWUDBKNoCkMuOO0aBDAc8',
   })
   Future<ProfileResponse> updateEmail(@Body() EmailUpdateRequest request);
 }

@@ -8,4 +8,6 @@ class Routes {
   static const String menuScreen = '/home-screen';
   static const String cartdScreen = '/orders-screen';
   static const String walletScreen = '/order-details-screen';
+  
+  static const String editprofileScreen = '/edit-profile-screen';
 }

@@ -1,7 +1,7 @@
 class ApiConstants {
   static const String apiBaseUrl =
       'https://d1b4-2c0f-f698-41c7-14de-f97a-f648-537a-54a6.ngrok-free.app/api/v1/';
-
+  static const String baseUrl = 'https://d1b4-2c0f-f698-41c7-14de-f97a-f648-537a-54a6.ngrok-free.app';
   static const String signup = 'delivery-man/signup';
   static const String language = "/language";
   static const String allOrders = "delivery-man/get-commands";

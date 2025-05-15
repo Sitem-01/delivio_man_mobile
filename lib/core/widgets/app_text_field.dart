@@ -19,6 +19,8 @@ class AppTextFormField extends StatelessWidget {
   final bool enabled;
   final InputDecoration? decoration;
   final Color? colorEnabledBorder;
+  final bool? obscureText; // Renamed from isObscureText
+  final VoidCallback? onObscureTextToggle; // Add this
 
 
   const AppTextFormField({
@@ -39,13 +41,15 @@ class AppTextFormField extends StatelessWidget {
     this.prefix,
     this.colorEnabledBorder,
 
-
+    this.obscureText, 
+    this.onObscureTextToggle,
 
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      
       controller: controller,
       decoration: InputDecoration(
         isDense: true,
@@ -97,7 +101,7 @@ prefixIcon: prefix,
         fillColor: backgroundColor ?? ColorsManager.white,
         filled: true,
       ),
-      obscureText: isObscureText ?? false,
+      obscureText: obscureText ?? false,
 
 
       //style: TextStyles.font14DarkBlueMedium,

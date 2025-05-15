@@ -8,6 +8,7 @@ import 'package:delivio_delivery_man/core/widgets/app_main_button.dart';
 import 'package:delivio_delivery_man/core/widgets/app_text_field.dart';
 
 import 'package:delivio_delivery_man/features/profile/logic/profile_cubit.dart';
+import 'package:delivio_delivery_man/features/profile/ui/widgets/password_edit.dart';
 import 'package:delivio_delivery_man/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,6 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
   bool isEditingName = false;
   bool isEditingEmail = false;
   bool isEditingPhone = false;
-  bool isEditingPassword = false;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +53,7 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
         }
       },
       builder: (context, state) {
+        final profileCubit = context.read<ProfileCubit>();
         if (state is Success && state.data != null && !_hasLoadedProfile) {
           profileCubit.fullNameController.text =
               '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}'
@@ -132,8 +133,7 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                   if (value == null || value.isEmpty) {
                     return S.of(context).remplir_champs;
                   }
-                  final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
-                  if (!emailRegex.hasMatch(value)) {
+                  if (!AppRegex.isEmailValid(value)) {
                     return S.of(context).email_invalide;
                   }
                   return null;
@@ -229,7 +229,7 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                         return null;
                       },
                       onCountryChanged: (country) {
-                        /* profileCubit.updateCountryCode(country.code); */
+                        profileCubit.updateCountryCode(country.code);
                       },
                     ),
                   ),
@@ -246,8 +246,19 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                     Text(S.of(context).mot_de_passe,
                         style: TextStyles.emailPassword),
                     GestureDetector(
-                      onTap: () => setState(
-                          () => isEditingPassword = !isEditingPassword),
+                      onTap: () {
+                        final profileCubit = context.read<ProfileCubit>();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                BlocProvider<ProfileCubit>.value(
+                              value: profileCubit,
+                              child: const PasswordEditWidget(),
+                            ),
+                          ),
+                        );
+                      },
                       child: const Icon(Icons.edit_outlined,
                           size: 18, color: ColorsManager.gray),
                     ),
@@ -258,7 +269,7 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
               AppTextFormField(
                 colorEnabledBorder: ColorsManager.white,
                 /* controller: profileCubit.passwordController, */
-                enabled: isEditingPassword,
+                enabled: false,
                 hintText: "••••••••",
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
@@ -282,9 +293,49 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: AppMainButton(
                   buttonText: "Save changes",
-                  onPressed: () {
+                  onPressed: () async {
+                    final profileCubit = context.read<ProfileCubit>();
                     if (profileCubit.formKey.currentState!.validate()) {
-                      // profileCubit.updateUserProfile();
+                      final currentUser = profileCubit.currentUser;
+                      if (currentUser == null) return;
+
+                      bool hasError = false;
+
+                      // Username
+                      final newUsername =
+                          profileCubit.fullNameController.text.trim();
+                      if (newUsername != currentUser.username) {
+                        try {
+                          await profileCubit.updateUsername(newUsername);
+                        } catch (e) {
+                          hasError = true;
+                        }
+                      }
+
+                      // Email
+                      final newEmail = profileCubit.emailController.text.trim();
+                      if (newEmail != currentUser.email) {
+                        try {
+                          await profileCubit.updateEmail(newEmail);
+                        } catch (e) {
+                          hasError = true;
+                        }
+                      }
+
+                      // Phone
+                      final newPhone = profileCubit.phoneController.text.trim();
+                      if (newPhone != currentUser.phone) {
+                        try {
+                          await profileCubit.updatePhoneNumber(
+                              newPhone, profileCubit.countryCode);
+                        } catch (e) {
+                          hasError = true;
+                        }
+                      }
+
+                      if (!hasError) {
+                        // Optional: Show success message
+                      }
                     }
                   },
                 ),

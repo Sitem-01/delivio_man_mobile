@@ -1,6 +1,7 @@
 import 'package:delivio_delivery_man/core/networking/api_result.dart';
 import 'package:delivio_delivery_man/core/networking/api_service.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/email_update_request.dart';
+import 'package:delivio_delivery_man/features/profile/data/models/password_update_request.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/phone_update_request.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/user_data.dart';
 import 'package:delivio_delivery_man/features/profile/data/models/username_update_request.dart';
@@ -20,9 +21,8 @@ class ProfileRepository {
     }
   }
 
-  
-
-  Future<UserData> updatePhoneNumber(String phoneNumber, String countryCode) async {
+  Future<UserData> updatePhoneNumber(
+      String phoneNumber, String countryCode) async {
     try {
       final request = PhoneUpdateRequest(
         phoneNumber: phoneNumber,
@@ -34,8 +34,6 @@ class ProfileRepository {
       throw Exception(e.response?.data['message'] ?? 'Phone update failed');
     }
   }
-
-   
 
   Future<UserData> updateUsername(String newUsername) async {
     try {
@@ -54,6 +52,18 @@ class ProfileRepository {
       return response.data;
     } on DioException catch (e) {
       throw Exception(e.response?.data['message'] ?? 'Email update failed');
+    }
+  }
+
+  Future<UserData> updatePassword(
+      {required String oldPassword, required String newPassword}) async {
+    try {
+      final request = PasswordUpdateRequest(
+          oldPassword: oldPassword, newPassword: newPassword);
+      final response = await _apiService.updatePassword(request);
+      return response.data;
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ?? 'Password update failed');
     }
   }
 }

@@ -37,6 +37,10 @@ class AppRouter {
                   create: (context) => getIt<ProfileCubit>(),
                   child: const ProfileScreen(),
                 ));
+
+      
+
+
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

@@ -24,5 +24,5 @@ Future<void> setupGetIt() async {
 
   // Profile
   getIt.registerLazySingleton(() => ProfileRepository(getIt()));
-  getIt.registerFactory(() => ProfileCubit(getIt()));
+  getIt.registerLazySingleton(() => ProfileCubit(getIt()));
 }

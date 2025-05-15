@@ -1,3 +1,4 @@
+import 'package:delivio_delivery_man/core/networking/api_constants.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
 import 'package:delivio_delivery_man/core/widgets/app_main_card.dart';
@@ -10,12 +11,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MainHeaderContainer extends StatelessWidget {
   const MainHeaderContainer({
     super.key,
-    required this.onBackPressed,
-    required this.onProfileTap,
+    this.onBackPressed,
+    this.onProfileTap,
   });
 
-  final VoidCallback onBackPressed;
-  final VoidCallback onProfileTap;
+  final VoidCallback? onBackPressed;
+  final VoidCallback? onProfileTap;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,7 @@ class MainHeaderContainer extends StatelessWidget {
                             }
                             return imageUrl != null
                                 ? Image.network(
-                                    imageUrl,
+                                    "${ApiConstants.baseUrl}$imageUrl",
                                     fit: BoxFit.cover,
                                     errorBuilder:
                                         (context, error, stackTrace) =>
