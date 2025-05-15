@@ -5,8 +5,13 @@ import 'package:delivio_delivery_man/features/localisation/ui/localisation_scree
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
 import 'package:delivio_delivery_man/features/orders_available/ui/screens/orders_available_screen.dart';
 import 'package:delivio_delivery_man/features/porfits/logic/profit_cubit.dart';
+import 'package:delivio_delivery_man/features/orders_available/ui/screens/orders_interne_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../features/orders_available/data/model/orders_response.dart';
+import '../../features/orders_available/ui/screens/order_details_screen.dart';
+import '../../features/orders_available/ui/screens/order_done.dart';
 
 import '../../features/porfits/ui/screens/profits_screen.dart';
 
@@ -24,6 +29,21 @@ class AppRouter {
             child: const LocalisationScreen(),
           ),
         );
+        case Routes.orderinterne:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<OrdersCubit>(),
+            child: const OrdersInterne(),
+          ),
+        );
+      case Routes.orderDetailsScreen:
+
+        return MaterialPageRoute(
+          builder: (_) =>  OrderDetailsScreen(
+
+          ),
+        );
+
       case Routes.ordersAvailableScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
@@ -37,6 +57,10 @@ class AppRouter {
             create: (_) => getIt<ProfitCubit>(),
             child: const ProfitsScreen(),
           ),
+        );
+      case Routes.attributeToMe:
+        return MaterialPageRoute(
+          builder: (_) => const AttributeToMeDone(),
         );
       default:
         return MaterialPageRoute(

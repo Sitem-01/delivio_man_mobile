@@ -31,7 +31,7 @@ class _ApiService implements ApiService {
     final _headers = <String, dynamic>{
       r'Content-Type': 'application/json',
       r'Authorization':
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDkwQHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MTQ4NDcxLCJleHAiOjE3NDcxNTIwNzF9.x9Mvr6z6snfeT2pXJCGYeqxuBPfQPV9jbRwCtXSr5U0',
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMwMjg1MywiZXhwIjoxNzQ3MzA2NDUzfQ.gI4OiMIVyzXfLDgYtDZklOWcQQCYLSOnWL8XjS9BjdY',
     };
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
