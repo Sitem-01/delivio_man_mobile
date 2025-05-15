@@ -23,5 +23,5 @@ Future<void> setupGetIt() async {
 
   // Enregistrement du repository et du cubit
   getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
-  getIt.registerFactory(() => SignupCubit(getIt<SignupRepo>()));
+  getIt.registerFactory(() => SignupCubit(getIt<SignupRepo>()) );
 }
