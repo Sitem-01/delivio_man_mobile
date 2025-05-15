@@ -8,6 +8,9 @@ import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubi
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/signup/data/repo/signup_repo.dart';
+import '../../features/signup/logic/signup_cubit.dart';
+
 final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {

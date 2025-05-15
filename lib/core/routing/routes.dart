@@ -12,7 +12,7 @@ class Routes {
   static const String orderinterne = '/orderinternscreen';
   static const String orderDetailsScreen2 = '/orderdetailscreen2';
   static const String attributeToMe = '/attributetome';
-
+  static const String homeScreen = '/home-screen';
 
 
 

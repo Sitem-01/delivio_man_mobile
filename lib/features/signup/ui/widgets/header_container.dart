@@ -37,7 +37,7 @@ class HeaderContainer extends StatelessWidget {
             ),
             child: Center(
               child: Image.asset(
-                'assets/images/png/logo_container.png',
+                'assets/images/png/logocontainer.png',
                 color: ColorsManager.white,
                 height: 80.h,
                 width: 80.w,
