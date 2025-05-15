@@ -19,4 +19,9 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton(() => LocalisationService());
   getIt.registerFactory(() => LocalisationCubit(getIt()));
   getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
+   getIt.registerLazySingleton<Dio>(() => Dio());
+
+  // Enregistrement du repository et du cubit
+  getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
+  getIt.registerFactory(() => SignupCubit(getIt<SignupRepo>()));
 }
