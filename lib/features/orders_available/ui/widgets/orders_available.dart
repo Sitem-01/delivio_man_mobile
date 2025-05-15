@@ -1,0 +1,122 @@
+import 'package:delivio_delivery_man/core/helpers/spacing.dart';
+import 'package:delivio_delivery_man/core/theming/styles.dart';
+import 'package:delivio_delivery_man/core/widgets/app_restaurant_card.dart';
+import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
+import 'package:delivio_delivery_man/features/orders_available/logic/orders_state.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:delivio_delivery_man/features/orders_available/ui/widgets/orders_shimmer.dart';
+
+class OrdersApp extends StatefulWidget {
+  const OrdersApp({super.key});
+
+  @override
+  State<OrdersApp> createState() => _OrdersAppState();
+}
+
+class _OrdersAppState extends State<OrdersApp> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<OrdersCubit>().getAvailableOrders();
+  }
+
+  Future<void> _refreshOrders() async {
+    await context.read<OrdersCubit>().getAvailableOrders();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: _refreshOrders,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            verticalSpace(30),
+            BlocBuilder<OrdersCubit, OrdersState>(
+              builder: (context, state) {
+                return state.when(
+                  initial: () => const SizedBox.shrink(),
+                  loading: () => Column(
+                    children: List.generate(
+                      5,
+                      (index) => Padding(
+                        padding: EdgeInsets.only(bottom: 15.h),
+                        child: const RestaurantCardShimmer(),
+                      ),
+                    ),
+                  ),
+                  error: (message) => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            "Erreur de connexion",
+                            style: TextStyles.specialiteRestaurant.copyWith(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            "Impossible de récupérer les commandes disponibles",
+                            textAlign: TextAlign.center,
+                            style: TextStyles.specialiteRestaurant,
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: _refreshOrders,
+                            child: const Text("Réessayer"),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  empty: () => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Text(
+                        "Aucune commande disponible pour le moment",
+                        style: TextStyles.specialiteRestaurant,
+                      ),
+                    ),
+                  ),
+                  success: (ordersResponse) {
+                    return ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: ordersResponse.data.length,
+                      separatorBuilder: (_, __) => verticalSpace(15.h),
+                      itemBuilder: (context, index) {
+                        final order = ordersResponse.data[index];
+                        final restaurant = order.restaurant;
+
+                        return RestaurantCard(
+                          imageUrl: restaurant.restaurantLogo ?? '',
+                          name:
+                              restaurant.restaurantName ?? 'Nom non disponible',
+                          address: order.address,
+                          deliveryTime:
+                              '${restaurant.approximateDeliveryTime ?? 0} min',
+                          price: '${order.totalAmount.toStringAsFixed(2)} €',
+                          onPressed: () {
+                            // TODO: Add navigation to order details
+                          },
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

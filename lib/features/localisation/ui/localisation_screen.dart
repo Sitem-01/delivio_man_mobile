@@ -1,10 +1,12 @@
 
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
+import 'package:delivio_delivery_man/core/helpers/shared_preference_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/helpers/shared_preference_helper.dart';
+
 import '../../../core/helpers/spacing.dart';
 import '../../../core/routing/routes.dart';
 import '../../../core/theming/colors.dart';
@@ -94,6 +96,19 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                     ),
                   );
                         });
+
+                                content:
+                                    "Pour utiliser cette fonctionnalité, vous devez activer la localisation dans les paramètres de votre appareil.",
+                                button: AppMainButton(
+                                  buttonText: "Fermer",
+                                  colorBorder: ColorsManager.white,
+                                  buttonHeight: 55.h,
+                                  onPressed: () {
+                                    context.pop();
+                                  },
+                                ),
+                              );
+                            });
                       },
                     );
                   },
@@ -130,6 +145,10 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                     content:
                         'Cette fonctionnalité nécessite l\'accès à votre position. Veuillez activer la localisation pour continuer.',
                   ); */
+                      context.pushNamed(Routes.ordersAvailableScreen,
+                          arguments: _controller.text);
+                    } else {
+                      
                     }
                   },
                 ),
@@ -144,6 +163,9 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                     content:
                         'Cette fonctionnalité nécessite l\'accès à votre position. Veuillez activer la localisation pour continuer.',
                   ), */
+
+                  error: (message) => const SizedBox(),
+                  
                   loaded: (address, suggestions) {
                     if (_controller.text.isEmpty) {
                       // Ne pas surcharger le champ si l'utilisateur a déjà tapé quelque chose

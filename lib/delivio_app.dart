@@ -1,4 +1,3 @@
-
 import 'package:delivio_delivery_man/core/routing/router.dart';
 import 'package:delivio_delivery_man/core/routing/routes.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
@@ -12,18 +11,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'generated/l10n.dart';
 
 class DelivioApp extends StatelessWidget {
-
-
   AppRouter appRouter;
   DelivioApp({super.key, required this.appRouter});
 
-  
-
-
-
   @override
   Widget build(BuildContext context) {
-    
     return BlocProvider(
       create: (_) => LanguageCubit(),
       child: ScreenUtilInit(
@@ -45,14 +37,13 @@ class DelivioApp extends StatelessWidget {
                 primaryColor: ColorsManager.primaryColor,
                 scaffoldBackgroundColor: ColorsManager.white,
               ),
-              onGenerateRoute: appRouter.generateRoute ,
+              onGenerateRoute: appRouter.generateRoute,
               debugShowCheckedModeBanner: false,
 
 
 
 
-              initialRoute: Routes.notificationScreen,
-
+              initialRoute: Routes.signupScreen,
             );
           },
         ),

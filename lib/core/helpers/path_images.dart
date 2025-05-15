@@ -36,8 +36,20 @@ class PathImages {
   static const PenEdit = '$pathImagePng/pen_edit.png';
   static const pathLogoContainer = '$pathImagePng/logocontainer.png';
   static const pathBackbuttonblack = '$pathImagePng/backbuttonblack.png';
+
   static const pathlogochoice = '$pathImagePng/group.png';
   static const pathchoiceone = '$pathImagePng/choix1.png';
   static const pathchoicetwo = '$pathImagePng/choix2.png';
   static const pathDelete = '$pathImagePng/delete.png';
+=======
+  static const pathImageNotification = '$pathImagePng/notification.png';
+  static const qc = '$pathImagePng/qc.png';
+  static const pathImageCart = '$pathImagePng/cart.png';
+  static const pathperson = '$pathImagePng/personVector.png';
+  static const pathhome = '$pathImagePng/homeVector.png';
+  static const pathshopping = '$pathImagePng/shoppingVector.png';
+  static const pathorders = '$pathImagePng/commandeVector.png';
+  static const pathwallet = '$pathImagePng/walletVector.png';
+  static const pathCheckCircle = "$pathImagePng/check_circle.png";
+>>>>>>> sprint_3_dev
 }

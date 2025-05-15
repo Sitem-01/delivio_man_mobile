@@ -1,28 +1,55 @@
 import 'dart:io';
 
 import 'package:json_annotation/json_annotation.dart';
-part'signup_request.g.dart' ;
+
+part 'signup_request.g.dart';
 
 @JsonSerializable()
 class SignupRequest {
-  final String email ;
-  final String password ;
+  @JsonKey(name: 'username')
+  final String userName;
+  final String email;
+  final String password;
+  final String role;
+  @JsonKey(name: 'fcm_token')
+  final String fcmToken;
+  @JsonKey(name: 'phone_number')
+  final String phoneNumber;
+  @JsonKey(name: 'language_key')
+  final String languageKey;
   final String firstName;
   final String lastName;
-  final String languageCode;
-  final String countryCode;
-  final String phone;
+  final String adresse;
+ 
+  @JsonKey( ignore: true, )
+  final File ? profile;
 
-  @JsonKey(fromJson: _fileFromJson, toJson: _fileToJson)
-  final File? imageFile;
+  SignupRequest({
+    required this.userName,
+    required this.email,
+    required this.password,
+    required this.role,
+    required this.fcmToken,
+    required this.phoneNumber,
+    required this.languageKey,
+    required this.firstName,
+    required this.lastName,
+    required this.adresse,
+    this.profile,
+  });
 
+  
 
-  SignupRequest({ required this.email , required this.password ,
-  required this.firstName, required this.phone , required this.languageCode,
-    required this.lastName , required this.countryCode , this.imageFile });
+  
+  Map<String, dynamic> toJson() => _$SignupRequestToJson(this);
 
-  Map<String , dynamic> toJson()=> _$SignupRequestToJson(this) ;
+/*   // Fonction de conversion statique
+  static File? _fileConverterFromJson(String? json) {
+    return FileConverter().fromJson(json);
+  }
 
-  static File? _fileFromJson(String? path) => path != null ? File(path) : null;
-  static String? _fileToJson(File? file) => file?.path;
+  // Fonction de conversion statique
+  static String? _fileConverterToJson(File? file) {
+    return FileConverter().toJson(file);
+  } */
 }

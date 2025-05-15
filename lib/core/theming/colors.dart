@@ -12,6 +12,7 @@ class ColorsManager {
   static const Color lightGray = Color(0xFFF4F4F4);
   static const Color white = Color(0xFFFFFFFF);
   static const Color backgroundColorScreen = Color(0xFFF5F5F5);
+  static const Color backgroundColorSignupScreen = Color(0xFFF5F5F5);
   static const Color errorColor = Color(0xFFFF0000);
   static const Color vectorNavColor = Color(0xFFA7A6A6);
   static const Color radioGrey = Color(0xFF979899);
@@ -56,3 +57,7 @@ class ColorsManager {
 
 
 
+
+  static const Color exclusivOffer = Color(0xFFDFF9FF);
+  static const Color red = Color(0xFF0000);
+}

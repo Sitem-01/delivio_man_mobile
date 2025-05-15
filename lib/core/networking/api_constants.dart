@@ -9,4 +9,6 @@ class ApiConstants {
   static const String newPassword = "delivery-man/reset-password";
   static const String getNotification = "delivery-man/get-notifications";
   static const String markAsRead = "delivery-man/mark-notification-as-read";
+
+  static const String allOrders = "delivery-man/get-commands";
 }
