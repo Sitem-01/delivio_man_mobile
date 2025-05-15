@@ -11,6 +11,22 @@ import 'package:delivio_delivery_man/features/signup/ui/screens/signup_screen.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../features/localisation/logic/localisation_cubit.dart';
+import '../../features/localisation/ui/localisation_screen.dart';
+import '../../features/login/logic/login_cubit.dart';
+import '../../features/login/ui/screens/login_screen.dart';
+import '../../features/notifcation/logic/notification_cubit.dart';
+import '../../features/notifcation/ui/screens/notification_screen.dart';
+import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+
+import '../../features/reset_password/logic/reset_password_cubit.dart';
+import '../../features/reset_password/ui/screens/code_verify_screen.dart';
+import '../../features/reset_password/ui/screens/new_password_screen.dart';
+import '../../features/reset_password/ui/screens/send_email_screen.dart';
+import '../../features/splashScreen/splash_screen.dart';
+import '../../features/user_choice/ui/screens/user_choice_screen.dart';
+import '../../features/user_choice/ui/screens/user_choice_screen.dart';
+
 import '../../features/orders_available/data/model/orders_response.dart';
 import '../../features/orders_available/ui/screens/order_details_screen.dart';
 import '../../features/orders_available/ui/screens/order_done.dart';
@@ -50,6 +66,65 @@ class AppRouter {
 
           ),
         );
+
+
+      case Routes.splashScreen:
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
+
+      case Routes.onBoardingScreen:
+        return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+
+      case Routes.loginScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<LoginCubit>(),
+            child:  LoginScreen(),
+          ),
+        );
+
+      case Routes.localisationScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<LocalisationCubit>(),
+            child: const LocalisationScreen(),
+          ),
+        );
+
+      case Routes.UserChoiceScreen:
+        return MaterialPageRoute(builder: (_) => const UserChoiceScreen());
+
+
+
+      case Routes.sendEmaiScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const SendEmailScreen(),
+          ),
+        );
+      case Routes.codeVerifyScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const CodeVerifyScreen(),
+          ),
+        );
+      case Routes.updatePasswordScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const NewPasswordScreen(),
+          ),
+        );
+
+      case Routes.notificationScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<NotificationCubit>(),
+            child: const NotificationScreen(),
+          ),
+        );
+
 
       case Routes.ordersAvailableScreen:
         return MaterialPageRoute(

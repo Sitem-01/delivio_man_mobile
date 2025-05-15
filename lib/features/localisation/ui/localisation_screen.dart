@@ -1,8 +1,11 @@
+
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/shared_preference_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../core/helpers/shared_preference_helper.dart';
 
 import '../../../core/helpers/spacing.dart';
 import '../../../core/routing/routes.dart';
@@ -81,6 +84,19 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                                   style: TextStyles.titleDescription,
                                   textAlign: TextAlign.center,
                                 ),
+                                content: "Pour utiliser cette fonctionnalité, vous devez activer la localisation dans les paramètres de votre appareil.",
+                                button: AppMainButton(
+                                  buttonText: "Fermer",
+                      colorBorder: ColorsManager.white,
+                      buttonHeight: 55.h,
+                      onPressed: () {
+                        context.pop();
+                      
+                      },
+                    ),
+                  );
+                        });
+
                                 content:
                                     "Pour utiliser cette fonctionnalité, vous devez activer la localisation dans les paramètres de votre appareil.",
                                 button: AppMainButton(
@@ -121,6 +137,14 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                   buttonHeight: 55.h,
                   onPressed: () {
                     if (_controller.text.isNotEmpty) {
+                      context.pushNamed(Routes.restaurantScreen,
+                          arguments: _controller.text);
+                    } else {
+                   /*    AppDialog(
+                    title: Text("Activer la localisation"),
+                    content:
+                        'Cette fonctionnalité nécessite l\'accès à votre position. Veuillez activer la localisation pour continuer.',
+                  ); */
                       context.pushNamed(Routes.ordersAvailableScreen,
                           arguments: _controller.text);
                     } else {
@@ -134,6 +158,12 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                 state.when(
                   initial: () => const SizedBox(),
                   loading: () => const CircularProgressIndicator(),
+                  error: (message) => const SizedBox(),/* AppDialog(
+                    title: Text("Activer la localisation"),
+                    content:
+                        'Cette fonctionnalité nécessite l\'accès à votre position. Veuillez activer la localisation pour continuer.',
+                  ), */
+
                   error: (message) => const SizedBox(),
                   
                   loaded: (address, suggestions) {

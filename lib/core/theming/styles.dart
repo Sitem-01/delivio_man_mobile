@@ -1,4 +1,8 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+
 
 import 'package:google_fonts/google_fonts.dart';
 
@@ -145,6 +149,12 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.deliveredcolortext,
   );
+  static TextStyle commandeEncours = GoogleFonts.urbanist(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.statutCommandeEncours,
+  );
+
   static TextStyle signaler = GoogleFonts.urbanist(
     fontSize: 10,
     fontWeight: FontWeightHelper.semiBold,
@@ -176,6 +186,24 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.primaryColorDark.withOpacity(0.8),
   );
+
+  static TextStyle titleNotification = GoogleFonts.urbanist(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.primaryColorDark.withOpacity(0.8),
+  );
+  static TextStyle subtitleNotification = GoogleFonts.urbanist(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.primaryColorDark.withOpacity(0.5),
+  );
+  static TextStyle timeNotification = GoogleFonts.urbanist(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.regular,
+    color: ColorsManager.primaryColorDark.withOpacity(0.3),
+  );
+}
+
   static TextStyle titleOrderDetails = GoogleFonts.urbanist(
     fontSize: 20,
     fontWeight: FontWeightHelper.bold,
