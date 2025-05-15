@@ -39,8 +39,6 @@ class ColorsManager {
   static const Color cardNotificationColor = Color(0xFFFFFAED);
 
 
-  static const Color backgroundColorSignupScreen = Color(0xFFF5F5F5);
-
 }
 
 
@@ -58,6 +56,5 @@ class ColorsManager {
 
 
 
-  static const Color exclusivOffer = Color(0xFFDFF9FF);
-  static const Color red = Color(0xFF0000);
-}
+
+

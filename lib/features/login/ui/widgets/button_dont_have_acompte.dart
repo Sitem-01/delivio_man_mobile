@@ -47,7 +47,7 @@ class ButtonDontHaveAcompte extends StatelessWidget {
                             SignupRepo(
                               ApiService(
                                 Dio()..options.baseUrl = ApiConstants.apiBaseUrl,
-                              ),
+                              ) as Dio,
                             ),
                           ),
                           child: const SignupScreen(),

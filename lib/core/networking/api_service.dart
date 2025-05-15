@@ -26,7 +26,7 @@ abstract class ApiService {
   factory ApiService (Dio dio , {String baseUrl}) = _ApiService;
 
   @POST(ApiConstants.signup)
-  Future<SignupResponse> signup(@Body() SignupRequest signupRequest);
+  Future<SignupErrorResponse> signup(@Body() SignupRequest signupRequest);
 
   @POST(ApiConstants.login)
   Future<LoginResponse> login(@Body() LoginRequest loginRequest);
@@ -55,7 +55,6 @@ abstract class ApiService {
       @Query("notificationId") int notificationId,
       );
 
-  factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
 
   @retrofit.Headers({
     'Content-Type': 'application/json',
@@ -65,5 +64,6 @@ abstract class ApiService {
   @GET(ApiConstants.allOrders)
   Future<OrdersResponse> getAllOrders(
     @Body() OrdersRequest ordersRequest,
+      );
 
 }

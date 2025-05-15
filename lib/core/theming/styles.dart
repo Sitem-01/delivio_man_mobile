@@ -202,8 +202,6 @@ class TextStyles {
     fontWeight: FontWeightHelper.regular,
     color: ColorsManager.primaryColorDark.withOpacity(0.3),
   );
-}
-
   static TextStyle titleOrderDetails = GoogleFonts.urbanist(
     fontSize: 20,
     fontWeight: FontWeightHelper.bold,
@@ -219,7 +217,7 @@ class TextStyles {
     fontWeight: FontWeightHelper.bold,
     color: ColorsManager.primaryColorDark,
   );
-   static TextStyle orderDetailsValue = GoogleFonts.urbanist(
+  static TextStyle orderDetailsValue = GoogleFonts.urbanist(
     fontSize: 14,
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.primaryColorDark,
@@ -230,3 +228,6 @@ class TextStyles {
     color: ColorsManager.primaryColor,
   );
 }
+
+
+

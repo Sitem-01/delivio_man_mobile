@@ -23,37 +23,24 @@ import '../../features/signup/logic/signup_cubit.dart';
 
 
 final getIt = GetIt.instance;
-
 Future<void> setupGetIt() async {
-  Dio dio = DioFactory.getDio();
-  getIt.registerLazySingleton(() => ApiService(dio));
+  // Register Dio first
+  getIt.registerLazySingleton<Dio>(() => DioFactory.getDio());
 
-  getIt.registerLazySingleton(() => SignupRepo(getIt()));
-  getIt.registerFactory(() => SignupCubit(getIt()));
+  // Register API service
+  getIt.registerLazySingleton(() => ApiService(getIt<Dio>()));
 
-  getIt.registerLazySingleton(() => LoginRepo(getIt()));
-  getIt.registerFactory(() => LoginCubit(getIt()));
-
-  getIt.registerLazySingleton(() => LocalisationService());
-  getIt.registerFactory(() => LocalisationCubit(getIt()));
-
-  // reset password
-  getIt.registerLazySingleton(() => ResetPasswordRepo(getIt()));
-  getIt.registerFactory(() => ResetPasswordCubit(getIt()));
-
-  // Notifications
-  getIt.registerLazySingleton(() => NotificationRepo(getIt()));
-  getIt.registerFactory(() => NotificationCubit(getIt()));
-
-
-  // Restaurant
-  getIt.registerLazySingleton(() => OrdersRepo(getIt()));
-  getIt.registerLazySingleton(() => LocalisationService());
-  getIt.registerFactory(() => LocalisationCubit(getIt()));
-  getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
-   getIt.registerLazySingleton<Dio>(() => Dio());
-
-  // Enregistrement du repository et du cubit
+  // Repositories and Cubits
   getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
-  getIt.registerFactory(() => SignupCubit(getIt<SignupRepo>()) );
+  getIt.registerFactory(() => SignupCubit(getIt()));
+getIt.registerLazySingleton(() => LoginRepo(getIt<ApiService>()));
+  getIt.registerFactory(() => LoginCubit(getIt()));
+  getIt.registerFactory(() => LoginCubit(getIt()));
+  getIt.registerLazySingleton(() => LocalisationService());
+  getIt.registerFactory(() => LocalisationCubit(getIt()));
+  getIt.registerLazySingleton(() => ResetPasswordRepo(getIt<ApiService>()));
+  getIt.registerFactory(() => ResetPasswordCubit(getIt()));
+getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
+  getIt.registerFactory(() => NotificationCubit(getIt()));  getIt.registerFactory(() => NotificationCubit(getIt()));
 }
+

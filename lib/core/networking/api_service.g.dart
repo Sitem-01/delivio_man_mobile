@@ -25,26 +25,20 @@ class _ApiService implements ApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<OrdersResponse> getAllOrders(OrdersRequest ordersRequest) async {
+  Future<SignupErrorResponse> signup(SignupRequest signupRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{
-      r'Content-Type': 'application/json',
-      r'Authorization':
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMwMjg1MywiZXhwIjoxNzQ3MzA2NDUzfQ.gI4OiMIVyzXfLDgYtDZklOWcQQCYLSOnWL8XjS9BjdY',
-    };
-    _headers.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
-    _data.addAll(ordersRequest.toJson());
-    final _options = _setStreamType<OrdersResponse>(Options(
-      method: 'GET',
+    _data.addAll(signupRequest.toJson());
+    final _options = _setStreamType<SignupErrorResponse>(Options(
+      method: 'POST',
       headers: _headers,
       extra: _extra,
-      contentType: 'application/json',
     )
         .compose(
           _dio.options,
-          'delivery-man/get-commands',
+          'delivery-man/signup',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -54,9 +48,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late OrdersResponse _value;
+    late SignupErrorResponse _value;
     try {
-      _value = OrdersResponse.fromJson(_result.data!);
+      _value = SignupErrorResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -268,6 +262,46 @@ class _ApiService implements ApiService {
     late NotificationResponse _value;
     try {
       _value = NotificationResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<OrdersResponse> getAllOrders(OrdersRequest ordersRequest) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{
+      r'Content-Type': 'application/json',
+      r'Authorization':
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMwMjg1MywiZXhwIjoxNzQ3MzA2NDUzfQ.gI4OiMIVyzXfLDgYtDZklOWcQQCYLSOnWL8XjS9BjdY',
+    };
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(ordersRequest.toJson());
+    final _options = _setStreamType<OrdersResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'application/json',
+    )
+        .compose(
+          _dio.options,
+          'delivery-man/get-commands',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late OrdersResponse _value;
+    try {
+      _value = OrdersResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

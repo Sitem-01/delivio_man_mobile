@@ -517,7 +517,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.0.0"
-
   gap:
     dependency: "direct main"
     description:
@@ -526,7 +525,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.1"
-
   geocoding:
     dependency: "direct main"
     description:
