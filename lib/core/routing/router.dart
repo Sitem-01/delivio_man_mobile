@@ -10,8 +10,14 @@ import '../../features/localisation/logic/localisation_cubit.dart';
 import '../../features/localisation/ui/localisation_screen.dart';
 import '../../features/login/logic/login_cubit.dart';
 import '../../features/login/ui/screens/login_screen.dart';
+import '../../features/notifcation/logic/notification_cubit.dart';
+import '../../features/notifcation/ui/screens/notification_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
 
+import '../../features/reset_password/logic/reset_password_cubit.dart';
+import '../../features/reset_password/ui/screens/code_verify_screen.dart';
+import '../../features/reset_password/ui/screens/new_password_screen.dart';
+import '../../features/reset_password/ui/screens/send_email_screen.dart';
 import '../../features/splashScreen/splash_screen.dart';
 import '../../features/user_choice/ui/screens/user_choice_screen.dart';
 import '../../features/user_choice/ui/screens/user_choice_screen.dart';
@@ -55,7 +61,39 @@ class AppRouter {
 
       case Routes.UserChoiceScreen:
         return MaterialPageRoute(builder: (_) => const UserChoiceScreen());
-        
+
+
+
+      case Routes.sendEmaiScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const SendEmailScreen(),
+          ),
+        );
+      case Routes.codeVerifyScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const CodeVerifyScreen(),
+          ),
+        );
+      case Routes.updatePasswordScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ResetPasswordCubit>(),
+            child: const NewPasswordScreen(),
+          ),
+        );
+
+      case Routes.notificationScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<NotificationCubit>(),
+            child: const NotificationScreen(),
+          ),
+        );
+
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

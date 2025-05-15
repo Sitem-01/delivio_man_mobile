@@ -1,11 +1,20 @@
 import 'package:delivio_delivery_man/core/networking/api_constants.dart';
 import 'package:delivio_delivery_man/features/signup/data/models/signup_request.dart';
 import 'package:delivio_delivery_man/features/signup/data/models/signup_response.dart';
+
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:retrofit/retrofit.dart' as retrofit;
 
 import '../../features/login/data/models/login_request.dart';
 import '../../features/login/data/models/login_response.dart';
+import '../../features/notifcation/data/model/notification_response.dart';
+import '../../features/reset_password/data/check_email_request.dart';
+import '../../features/reset_password/data/check_email_response.dart';
+import '../../features/reset_password/data/code_verification_request.dart';
+import '../../features/reset_password/data/code_verification_response.dart';
+import '../../features/reset_password/data/new_password_request.dart';
+import '../../features/reset_password/data/new_password_response.dart';
 part 'api_service.g.dart';
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
 abstract class ApiService {
@@ -16,5 +25,29 @@ abstract class ApiService {
 
   @POST(ApiConstants.login)
   Future<LoginResponse> login(@Body() LoginRequest loginRequest);
+
+  @PATCH(ApiConstants.newPassword)
+  Future<NewPasswordResponse> newPassword(@Body() NewPasswordRequest request);
+
+  @POST(ApiConstants.verifyCode)
+  Future<CodeVerificationResponse> verifyCode(
+      @Body() CodeVerificationRequest request);
+
+  @POST(ApiConstants.sendEmail)
+  Future<CheckEmailResponse> sendEmail(@Body() CheckEmailRequest request);
+
+
+
+  @retrofit.GET(ApiConstants.getNotification)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiZW1haWwiOiJ0ZXN0N0B0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMxNTkxNSwiZXhwIjoxNzQ3MzE5NTE1fQ._AVZU7g8xt1WLUw3beEQQwcgz6CdgyT4VsEi8yI_Xqo',
+  })
+  Future<NotificationResponse> getNotification();
+
+  @PATCH(ApiConstants.markAsRead)
+  Future<NotificationResponse> markedAsRead(
+      @Query("notificationId") int notificationId,
+      );
 
 }

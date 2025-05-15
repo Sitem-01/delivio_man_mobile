@@ -39,4 +39,5 @@ class PathImages {
   static const pathlogochoice = '$pathImagePng/group.png';
   static const pathchoiceone = '$pathImagePng/choix1.png';
   static const pathchoicetwo = '$pathImagePng/choix2.png';
+  static const pathDelete = '$pathImagePng/delete.png';
 }

@@ -140,5 +140,7 @@
   "aucune_note": "No rating",
   "erreur_chargement_menu": "Failed to load the menu",
   "aucune_commande": "no command",
-  "fermer": "Close"
+  "fermer": "Close",
+  "taped": ""
+
 }

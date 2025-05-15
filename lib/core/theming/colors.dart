@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class ColorsManager {
@@ -10,7 +11,7 @@ class ColorsManager {
   static const Color gray = Color(0xFFC0C0C0);
   static const Color lightGray = Color(0xFFF4F4F4);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color backgroundColorSignupScreen = Color(0xFFF5F5F5);
+  static const Color backgroundColorScreen = Color(0xFFF5F5F5);
   static const Color errorColor = Color(0xFFFF0000);
   static const Color vectorNavColor = Color(0xFFA7A6A6);
   static const Color radioGrey = Color(0xFF979899);
@@ -34,7 +35,24 @@ class ColorsManager {
   static const Color exclusivOffer  = Color(0xFFDFF9FF);
   static const Color red = Color(0xFF0000);
 
+  static const Color cardNotificationColor = Color(0xFFFFFAED);
 
+
+  static const Color backgroundColorSignupScreen = Color(0xFFF5F5F5);
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

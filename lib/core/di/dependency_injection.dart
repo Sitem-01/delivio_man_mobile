@@ -9,6 +9,10 @@ import '../../features/localisation/logic/localisation_cubit.dart';
 import '../../features/localisation/logic/localisation_service.dart';
 import '../../features/login/data/repo/login_repo.dart';
 import '../../features/login/logic/login_cubit.dart';
+import '../../features/notifcation/data/repo/notification_repo.dart';
+import '../../features/notifcation/logic/notification_cubit.dart';
+import '../../features/reset_password/data/repo/reset_password_repo.dart';
+import '../../features/reset_password/logic/reset_password_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -24,4 +28,13 @@ Future<void> setupGetIt() async {
 
   getIt.registerLazySingleton(() => LocalisationService());
   getIt.registerFactory(() => LocalisationCubit(getIt()));
+
+  // reset password
+  getIt.registerLazySingleton(() => ResetPasswordRepo(getIt()));
+  getIt.registerFactory(() => ResetPasswordCubit(getIt()));
+
+  // Notifications
+  getIt.registerLazySingleton(() => NotificationRepo(getIt()));
+  getIt.registerFactory(() => NotificationCubit(getIt()));
+
 }

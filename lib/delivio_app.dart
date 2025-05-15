@@ -51,7 +51,7 @@ class DelivioApp extends StatelessWidget {
 
 
 
-              initialRoute: Routes.UserChoiceScreen,
+              initialRoute: Routes.notificationScreen,
 
             );
           },

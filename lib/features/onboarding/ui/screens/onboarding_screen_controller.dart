@@ -60,7 +60,7 @@ class OnboardingController {
 
   Future<String> markOnboardingCompleted() async {
     await SharedPrefsHelper.instance.setOnboardingSeen(true);
-    return Routes.loginScreen;
+    return Routes.UserChoiceScreen;
   }
 
   String getSkipDestination() {
