@@ -12,4 +12,5 @@ class PathImages {
   static const pathshopping = '$pathImagePng/shoppingVector.png';
   static const pathorders = '$pathImagePng/commandeVector.png';
   static const pathwallet = '$pathImagePng/walletVector.png';
+  static const pathCheckCircle = "$pathImagePng/check_circle.png";
 }

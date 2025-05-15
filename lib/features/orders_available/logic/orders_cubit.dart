@@ -4,6 +4,7 @@ import 'package:delivio_delivery_man/features/orders_available/data/model/orders
 import 'package:delivio_delivery_man/features/orders_available/data/repo/orders_repo.dart';
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart' as url_launcher;
 
 class OrdersCubit extends Cubit<OrdersState> {
   final OrdersRepo _ordersRepository;
@@ -12,6 +13,20 @@ class OrdersCubit extends Cubit<OrdersState> {
   OrdersCubit(this._ordersRepository, this.localisationCubit)
       : super(const OrdersState.initial());
 
+
+String formatTime(String isoString) {
+  final date = DateTime.parse(isoString).toLocal(); // pour convertir en heure locale
+  final hours = date.hour.toString().padLeft(2, '0');
+  final minutes = date.minute.toString().padLeft(2, '0');
+  return '${hours}h:${minutes}min';
+}
+ Future<void> makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    await url_launcher.launchUrl(launchUri);
+  }
   Future<void> getAvailableOrders() async {
     try {
       emit(const OrdersState.loading());

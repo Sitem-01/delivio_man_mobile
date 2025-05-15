@@ -176,4 +176,29 @@ class TextStyles {
     fontWeight: FontWeightHelper.medium,
     color: ColorsManager.primaryColorDark.withOpacity(0.8),
   );
+  static TextStyle titleOrderDetails = GoogleFonts.urbanist(
+    fontSize: 20,
+    fontWeight: FontWeightHelper.bold,
+    color: ColorsManager.primaryColorDark,
+  );
+  static TextStyle orderDetails = GoogleFonts.urbanist(
+    fontSize: 20,
+    fontWeight: FontWeightHelper.bold,
+    color: ColorsManager.primaryColorDark,
+  );
+  static TextStyle orderDetailsLabel = GoogleFonts.urbanist(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.bold,
+    color: ColorsManager.primaryColorDark,
+  );
+   static TextStyle orderDetailsValue = GoogleFonts.urbanist(
+    fontSize: 14,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.primaryColorDark,
+  );
+  static TextStyle createdAtOrdersIntern = GoogleFonts.urbanist(
+    fontSize: 12,
+    fontWeight: FontWeightHelper.medium,
+    color: ColorsManager.primaryColor,
+  );
 }

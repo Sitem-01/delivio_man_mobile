@@ -38,7 +38,7 @@ class DelivioApp extends StatelessWidget {
               ),
               onGenerateRoute: appRouter.generateRoute,
               debugShowCheckedModeBanner: false,
-              initialRoute: Routes.localisationScreen,
+              initialRoute: Routes.signupScreen,
             );
           },
         ),
