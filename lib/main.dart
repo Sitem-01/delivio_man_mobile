@@ -9,17 +9,16 @@ import 'core/helpers/shared_preference_helper.dart';
 import 'core/networking/firebase_notification.dart';
 import 'delivio_app.dart';
 import 'features/notifcation/logic/notification_counter.dart';
+import 'features/porfits/logic/profit_cubit.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
   final notificationCounterCubit = NotificationCounterCubit();
   await FirebaseNotification(notificationCounterCubit).initializeNotification();
-
   await SharedPreferencesHelper().init();
-  setupGetIt();
+  await setupGetIt();
 
   runApp(
     BlocProvider.value(

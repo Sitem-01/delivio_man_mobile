@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/theming/styles.dart';
 
 class ProfitsCard extends StatelessWidget {
-  const ProfitsCard({super.key});
+  final String? commandId;
+  final String? date;
+  final String? profitAmount;
+  const ProfitsCard({super.key, this.commandId, this.date, this.profitAmount});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +37,7 @@ class ProfitsCard extends StatelessWidget {
                   children: [
                     Icon(Icons.calendar_month_sharp, size: 10, color: Colors.grey[500],),
                     horizontalSpace(5),
-                    Text('14-02-2025', style: TextStyles.commandeDate.copyWith(color: Colors.grey[500]),),
+                    Text(date!, style: TextStyles.commandeDate.copyWith(color: Colors.grey[500]),),
 
                   ],
                 ),
@@ -48,7 +51,7 @@ class ProfitsCard extends StatelessWidget {
                     horizontalSpace(5),
                     Text('Commande', style: TextStyles.titleButton.copyWith(color: Colors.black),),
                     horizontalSpace(5),
-                    Text('#123456789', style: TextStyles.commandeDate.copyWith(color: Colors.black, fontSize: 14),),
+                    Text('#${commandId}', style: TextStyles.commandeDate.copyWith(color: Colors.black, fontSize: 14),),
 
                   ],
                 ),
@@ -69,7 +72,7 @@ class ProfitsCard extends StatelessWidget {
                     child: Icon(Icons.euro, color: Colors.white, size: 12,),
                   ),
                   horizontalSpace(5),
-                  Text('23', style: TextStyles.titleButton.copyWith(color: Colors.black),),
+                  Text(profitAmount!, style: TextStyles.titleButton.copyWith(color: Colors.black),),
                   horizontalSpace(5),
                  Text('€', style: TextStyles.titleButton.copyWith(color: Colors.black),),
 
