@@ -270,7 +270,7 @@ class _SignupFormState extends State<SignupForm> {
             onPressed: () {
               if (signupCubit.formKey.currentState!.validate()) {
                 signupCubit.emitSignupStates();
-                context.pushNamed(Routes.homeScreen);
+                context.pushNamed(Routes.loginScreen);
               }
             },
           ),
