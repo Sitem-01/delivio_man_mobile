@@ -670,71 +670,511 @@ class S {
     );
   }
 
-  /// `What is your problem?`
-  String get signaler_probleme_user {
+  /// `Add an image (optional)`
+  String get ajouter_une_image_description {
     return Intl.message(
-      'What is your problem?',
-      name: 'signaler_probleme_user',
+      'Add an image (optional)',
+      name: 'ajouter_une_image_description',
       desc: '',
       args: [],
     );
   }
 
-  /// `Late delivery`
-  String get livraison_en_retard {
+  /// `Your complaint has been sent!\nWe will review it and contact you in the shortest possible time.`
+  String get reclamation_envoyee_description {
     return Intl.message(
-      'Late delivery',
-      name: 'livraison_en_retard',
+      'Your complaint has been sent!\nWe will review it and contact you in the shortest possible time.',
+      name: 'reclamation_envoyee_description',
       desc: '',
       args: [],
     );
   }
 
-  /// `Delivery driver behavior`
-  String get comportement_du_livreur {
+  /// `OK`
+  String get ok {
     return Intl.message(
-      'Delivery driver behavior',
-      name: 'comportement_du_livreur',
+      'OK',
+      name: 'ok',
       desc: '',
       args: [],
     );
   }
 
-  /// `Quality of meals`
-  String get qualite_des_repas {
+  /// `Welcome to HQ,`
+  String get bienvenue_chez_le_qg {
     return Intl.message(
-      'Quality of meals',
-      name: 'qualite_des_repas',
+      'Welcome to HQ,',
+      name: 'bienvenue_chez_le_qg',
       desc: '',
       args: [],
     );
   }
 
-  /// `Insufficient portions`
-  String get portions_insuffisantes {
+  /// `What would you like?`
+  String get qu_est_ce_qui_vous_ferait_plaisir {
     return Intl.message(
-      'Insufficient portions',
-      name: 'portions_insuffisantes',
+      'What would you like?',
+      name: 'qu_est_ce_qui_vous_ferait_plaisir',
       desc: '',
       args: [],
     );
   }
 
-  /// `Incomplete order`
-  String get commande_incomplete {
+  /// `Search`
+  String get recherche_hint {
     return Intl.message(
-      'Incomplete order',
-      name: 'commande_incomplete',
+      'Search',
+      name: 'recherche_hint',
       desc: '',
       args: [],
     );
   }
 
-  /// `Other`
-  String get autre {
+  /// `Categories`
+  String get categories {
     return Intl.message(
-      'Other',
-      name: 'autre',
+      'Categories',
+      name: 'categories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weekly offer`
+  String get offre_de_semaine {
+    return Intl.message(
+      'Weekly offer',
+      name: 'offre_de_semaine',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notification tapped!`
+  String get notification_tap {
+    return Intl.message(
+      'Notification tapped!',
+      name: 'notification_tap',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No notification`
+  String get aucune_notification {
+    return Intl.message(
+      'No notification',
+      name: 'aucune_notification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order confirmed`
+  String get commande_confirmee {
+    return Intl.message(
+      'Order confirmed',
+      name: 'commande_confirmee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The restaurant has accepted your order and is preparing your meal`
+  String get commande_description {
+    return Intl.message(
+      'The restaurant has accepted your order and is preparing your meal',
+      name: 'commande_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error :`
+  String get erreur {
+    return Intl.message(
+      'Error :',
+      name: 'erreur',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a product`
+  String get ajouter_un_produit {
+    return Intl.message(
+      'Add a product',
+      name: 'ajouter_un_produit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product added!`
+  String get produit_ajoute {
+    return Intl.message(
+      'Product added!',
+      name: 'produit_ajoute',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Product`
+  String get ajouter_produit {
+    return Intl.message(
+      'Add Product',
+      name: 'ajouter_produit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your cart is empty.`
+  String get panier_vide {
+    return Intl.message(
+      'Your cart is empty.',
+      name: 'panier_vide',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cart`
+  String get panier {
+    return Intl.message(
+      'Cart',
+      name: 'panier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price:`
+  String get prix {
+    return Intl.message(
+      'Price:',
+      name: 'prix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery:`
+  String get livraison {
+    return Intl.message(
+      'Delivery:',
+      name: 'livraison',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total:`
+  String get total {
+    return Intl.message(
+      'Total:',
+      name: 'total',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order`
+  String get commander {
+    return Intl.message(
+      'Order',
+      name: 'commander',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No archived order.`
+  String get aucune_commande_archivee {
+    return Intl.message(
+      'No archived order.',
+      name: 'aucune_commande_archivee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get toutes {
+    return Intl.message(
+      'All',
+      name: 'toutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No ongoing order.`
+  String get aucune_commande_en_cours {
+    return Intl.message(
+      'No ongoing order.',
+      name: 'aucune_commande_en_cours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ongoing order`
+  String get commande_en_cours {
+    return Intl.message(
+      'Ongoing order',
+      name: 'commande_en_cours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How would you rate your experience with this restaurant?`
+  String get comment_evalueriez_votre_experience {
+    return Intl.message(
+      'How would you rate your experience with this restaurant?',
+      name: 'comment_evalueriez_votre_experience',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Would you like to confirm your rating?`
+  String get voulez_vous_confirmer_votre_evaluation {
+    return Intl.message(
+      'Would you like to confirm your rating?',
+      name: 'voulez_vous_confirmer_votre_evaluation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm`
+  String get confirmer {
+    return Intl.message(
+      'Confirm',
+      name: 'confirmer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get annuler {
+    return Intl.message(
+      'Cancel',
+      name: 'annuler',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Favorite Fast Food`
+  String get fast_food_prefere {
+    return Intl.message(
+      'Favorite Fast Food',
+      name: 'fast_food_prefere',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No favorite fast food for now`
+  String get aucun_fast_food_favori {
+    return Intl.message(
+      'No favorite fast food for now',
+      name: 'aucun_fast_food_favori',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Favorite Restaurants`
+  String get restaurants_prefere {
+    return Intl.message(
+      'Favorite Restaurants',
+      name: 'restaurants_prefere',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No favorite restaurant for now`
+  String get aucun_restaurant_favori {
+    return Intl.message(
+      'No favorite restaurant for now',
+      name: 'aucun_restaurant_favori',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `🚨 Error in listener:`
+  String get erreur_listener {
+    return Intl.message(
+      '🚨 Error in listener:',
+      name: 'erreur_listener',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enable location`
+  String get activer_localisation {
+    return Intl.message(
+      'Enable location',
+      name: 'activer_localisation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This feature requires access to your location. Please enable location to continue.`
+  String get permission_localisation_message {
+    return Intl.message(
+      'This feature requires access to your location. Please enable location to continue.',
+      name: 'permission_localisation_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No menu available`
+  String get aucun_menu_disponible {
+    return Intl.message(
+      'No menu available',
+      name: 'aucun_menu_disponible',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add to cart`
+  String get ajouter_au_panier {
+    return Intl.message(
+      'Add to cart',
+      name: 'ajouter_au_panier',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load product.`
+  String get erreur_chargement_produit {
+    return Intl.message(
+      'Failed to load product.',
+      name: 'erreur_chargement_produit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading...`
+  String get chargement {
+    return Intl.message(
+      'Loading...',
+      name: 'chargement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save changes`
+  String get enregistrer_les_modifications {
+    return Intl.message(
+      'Save changes',
+      name: 'enregistrer_les_modifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discard changes`
+  String get abandonner_les_modifications {
+    return Intl.message(
+      'Discard changes',
+      name: 'abandonner_les_modifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logout`
+  String get deconnexion {
+    return Intl.message(
+      'Logout',
+      name: 'deconnexion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account`
+  String get supprimer_le_compte {
+    return Intl.message(
+      'Delete account',
+      name: 'supprimer_le_compte',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm the deletion of your account?`
+  String get confirmer_suppression_compte {
+    return Intl.message(
+      'Confirm the deletion of your account?',
+      name: 'confirmer_suppression_compte',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete`
+  String get supprimer {
+    return Intl.message(
+      'Delete',
+      name: 'supprimer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Claim sent`
+  String get reclamation_envoyee {
+    return Intl.message(
+      'Claim sent',
+      name: 'reclamation_envoyee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your claim has been sent successfully!\nWe will review it and contact you as soon as possible.`
+  String get reclamation_envoyee_message {
+    return Intl.message(
+      'Your claim has been sent successfully!\nWe will review it and contact you as soon as possible.',
+      name: 'reclamation_envoyee_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report a problem`
+  String get signaler_un_probleme {
+    return Intl.message(
+      'Report a problem',
+      name: 'signaler_un_probleme',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What is your issue?`
+  String get quel_est_votre_probleme {
+    return Intl.message(
+      'What is your issue?',
+      name: 'quel_est_votre_probleme',
       desc: '',
       args: [],
     );
@@ -790,41 +1230,221 @@ class S {
     );
   }
 
-  /// `Add an image (optional)`
-  String get ajouter_une_image_description {
+  /// `Click to add an image`
+  String get cliquer_ajouter_image {
     return Intl.message(
-      'Add an image (optional)',
-      name: 'ajouter_une_image_description',
+      'Click to add an image',
+      name: 'cliquer_ajouter_image',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your complaint has been sent!`
-  String get reclamation_envoyee {
+  /// `Late delivery`
+  String get livraison_en_retard {
     return Intl.message(
-      'Your complaint has been sent!',
-      name: 'reclamation_envoyee',
+      'Late delivery',
+      name: 'livraison_en_retard',
       desc: '',
       args: [],
     );
   }
 
-  /// `Your complaint has been sent!\nWe will review it and contact you in the shortest possible time.`
-  String get reclamation_envoyee_description {
+  /// `Delivery person's behavior`
+  String get comportement_livreur {
     return Intl.message(
-      'Your complaint has been sent!\nWe will review it and contact you in the shortest possible time.',
-      name: 'reclamation_envoyee_description',
+      'Delivery person\'s behavior',
+      name: 'comportement_livreur',
       desc: '',
       args: [],
     );
   }
 
-  /// `OK`
-  String get ok {
+  /// `Meal quality`
+  String get qualite_repas {
     return Intl.message(
-      'OK',
-      name: 'ok',
+      'Meal quality',
+      name: 'qualite_repas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Insufficient portions`
+  String get portions_insuffisantes {
+    return Intl.message(
+      'Insufficient portions',
+      name: 'portions_insuffisantes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incomplete order`
+  String get commande_incomplete {
+    return Intl.message(
+      'Incomplete order',
+      name: 'commande_incomplete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other`
+  String get autre {
+    return Intl.message(
+      'Other',
+      name: 'autre',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please wait`
+  String get wait {
+    return Intl.message(
+      'Please wait',
+      name: 'wait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Oops! No restaurants near your address are listed on Delivio`
+  String get aucun_restaurant_proche {
+    return Intl.message(
+      'Oops! No restaurants near your address are listed on Delivio',
+      name: 'aucun_restaurant_proche',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get ressayer {
+    return Intl.message(
+      'Retry',
+      name: 'ressayer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My profile`
+  String get mon_profil {
+    return Intl.message(
+      'My profile',
+      name: 'mon_profil',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders`
+  String get commandes {
+    return Intl.message(
+      'Orders',
+      name: 'commandes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Favorites`
+  String get favoris {
+    return Intl.message(
+      'Favorites',
+      name: 'favoris',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do you want to remove the restaurant `
+  String get retirer_restaurant {
+    return Intl.message(
+      'Do you want to remove the restaurant ',
+      name: 'retirer_restaurant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `from your favorites list ?`
+  String get from_favoris {
+    return Intl.message(
+      'from your favorites list ?',
+      name: 'from_favoris',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove`
+  String get retirer {
+    return Intl.message(
+      'Remove',
+      name: 'retirer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `closed`
+  String get ferme {
+    return Intl.message(
+      'closed',
+      name: 'ferme',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No rating`
+  String get aucune_note {
+    return Intl.message(
+      'No rating',
+      name: 'aucune_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load the menu`
+  String get erreur_chargement_menu {
+    return Intl.message(
+      'Failed to load the menu',
+      name: 'erreur_chargement_menu',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `no command`
+  String get aucune_commande {
+    return Intl.message(
+      'no command',
+      name: 'aucune_commande',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Close`
+  String get fermer {
+    return Intl.message(
+      'Close',
+      name: 'fermer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// ``
+  String get taped {
+    return Intl.message(
+      '',
+      name: 'taped',
       desc: '',
       args: [],
     );

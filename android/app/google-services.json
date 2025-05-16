@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "863380581449",
+    "project_id": "deliviodeliveryman",
+    "storage_bucket": "deliviodeliveryman.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:863380581449:android:bff218ff5916f30a11a398",
+        "android_client_info": {
+          "package_name": "com.example.delivio_delivery_man"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBszSeBRp0IKqqlIMKXzd9nYE6Nu6Af5OY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

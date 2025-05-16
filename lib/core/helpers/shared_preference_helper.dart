@@ -57,4 +57,5 @@ class SharedPreferencesHelper {
   Future<void> clear() async {
     await _prefs.clear();
   }
+
 }

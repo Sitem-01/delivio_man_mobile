@@ -1,11 +1,15 @@
-import 'package:delivio_delivery_man/core/helpers/spacing.dart';
-import 'package:delivio_delivery_man/core/theming/colors.dart';
-import 'package:delivio_delivery_man/core/theming/styles.dart';
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../helpers/spacing.dart';
+import '../theming/colors.dart';
+import '../theming/styles.dart';
+
 class AppMainButton extends StatelessWidget {
   final double? borderRadius;
+
   final Color? backgroundColor;
   final double? horizontalPadding;
   final double? verticalPadding;
@@ -80,6 +84,9 @@ class SendButton extends StatelessWidget {
   final String buttonText;
   final TextStyle? textStyle;
   final VoidCallback onPressed;
+  final Color ? colorBorder;
+  final Widget ? iconPrefix ;
+
 
   const SendButton({
     super.key,
@@ -92,6 +99,8 @@ class SendButton extends StatelessWidget {
     required this.buttonText,
     this.textStyle,
     required this.onPressed,
+    this.colorBorder,
+    this.iconPrefix
   });
 
   @override
@@ -100,7 +109,9 @@ class SendButton extends StatelessWidget {
       style: ButtonStyle(
         shape: MaterialStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(
-            side: const BorderSide(color: Colors.black, width: 1.3),
+            side:  BorderSide( color: colorBorder ?? ColorsManager.primaryColor, width: 1.3),
+
+
             borderRadius: BorderRadius.circular(borderRadius ?? 7.0),
           ),
         ),
@@ -117,14 +128,23 @@ class SendButton extends StatelessWidget {
           Size(buttonWidth?.w ?? double.maxFinite, buttonHeight ?? 50.h),
         ),
       ),
+
       onPressed: onPressed,
-      child: Text(
-        buttonText,
-        style: textStyle ?? TextStyles.titleButton,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          iconPrefix ?? const SizedBox.shrink( ),
+          horizontalSpace(5),
+          Text(
+            buttonText,
+            style:  textStyle ?? TextStyles.titleButton,
+          ),
+        ],
       ),
     );
   }
 }
+
 class WithdrawButton extends StatelessWidget {
   final double? borderRadius;
   final Color? backgroundColor;

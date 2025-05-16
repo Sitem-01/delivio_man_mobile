@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
@@ -10,9 +12,13 @@ class AppConfirmation extends StatelessWidget {
   String buttonTextTwo;
   TextStyle fontStyleButton;
   TextStyle fontStyleButtonTwo;
+  VoidCallback? onPressedOne;
+  VoidCallback? onPressedTwo;
 
   AppConfirmation(
       {super.key,
+      this.onPressedOne,
+      this.onPressedTwo,
       required this.content,
       required this.buttonTextOne,
       required this.buttonTextTwo,
@@ -40,13 +46,13 @@ class AppConfirmation extends StatelessWidget {
           AppMainButton(
               buttonText: buttonTextOne,
               textStyle: TextStyles.titleButton,
-              onPressed: () {}),
+              onPressed: () {onPressedOne ;}),
           verticalSpace(10),
           AppMainButton(
             buttonText: buttonTextTwo,
             textStyle: TextStyles.titleButton
                 .copyWith(color: ColorsManager.primaryColor),
-            onPressed: () {},
+            onPressed: () {onPressedTwo ;},
             backgroundColor: ColorsManager.white,
           ),
         ],
