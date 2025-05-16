@@ -16,7 +16,7 @@ class BottomNavigation extends StatelessWidget {
       Routes.profileScreen,
       Routes.menuScreen,
       Routes.ordersAvailableScreen,
-      Routes.walletScreen,
+      Routes.profitScreen,
     ];
 
     final List<String> icons = [

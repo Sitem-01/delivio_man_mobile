@@ -33,14 +33,21 @@ Future<void> setupGetIt() async {
   // Repositories and Cubits
   getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
   getIt.registerFactory(() => SignupCubit(getIt()));
+
 getIt.registerLazySingleton(() => LoginRepo(getIt<ApiService>()));
   getIt.registerFactory(() => LoginCubit(getIt()));
-  getIt.registerFactory(() => LoginCubit(getIt()));
+
   getIt.registerLazySingleton(() => LocalisationService());
   getIt.registerFactory(() => LocalisationCubit(getIt()));
+
   getIt.registerLazySingleton(() => ResetPasswordRepo(getIt<ApiService>()));
   getIt.registerFactory(() => ResetPasswordCubit(getIt()));
+
 getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
-  getIt.registerFactory(() => NotificationCubit(getIt()));  getIt.registerFactory(() => NotificationCubit(getIt()));
+  getIt.registerFactory(() => NotificationCubit(getIt()));
+
+//orders
+  getIt.registerLazySingleton(() => OrdersRepo(getIt()));
+  getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
 }
 

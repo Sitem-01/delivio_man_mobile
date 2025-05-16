@@ -1,50 +1,45 @@
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
+import 'package:delivio_delivery_man/core/routing/routes.dart';
+import 'package:delivio_delivery_man/core/theming/colors.dart';
+import 'package:delivio_delivery_man/core/theming/styles.dart';
 import 'package:delivio_delivery_man/core/widgets/app_confirmation.dart';
+import 'package:delivio_delivery_man/core/widgets/app_main_button.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/model/orders_response.dart';
+import 'package:delivio_delivery_man/features/orders_available/ui/widgets/info_row.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/routing/routes.dart';
-import '../../../../core/theming/colors.dart';
-import '../../../../core/theming/styles.dart';
-import '../../../../core/widgets/app_main_button.dart';
-import '../widgets/info_row.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
 
 class OrderDetailsScreen extends StatelessWidget {
+  final Order order;
 
-   OrderDetailsScreen({super.key , });
-   Future<void> makePhoneCall(String phoneNumber) async {
-    final Uri launchUri = Uri(
-      scheme: 'tel',
-      path: phoneNumber,
-    );
+  const OrderDetailsScreen({super.key, required this.order});
+
+  Future<void> makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
     await url_launcher.launchUrl(launchUri);
   }
 
   @override
   Widget build(BuildContext context) {
+    final restaurant = order.restaurant;
+
     return Scaffold(
-      backgroundColor: ColorsManager.primaryColor, // orange en haut
+      backgroundColor: ColorsManager.primaryColor,
       body: Column(
         children: [
           verticalSpace(50),
-          const Expanded(
-            child: Center(
-              child: CircleAvatar(
-                radius: 40,
-                backgroundColor: Colors.black,
-                child: Text(
-                  "LE\nQG",
-                  textAlign: TextAlign.center,
-                  style:
-                      TextStyle(color: Colors.red, fontWeight: FontWeight.bold),
-                ),
+          Expanded(
+            child: CircleAvatar(
+              radius: 40.r, // Rayon circulaire
+              backgroundColor: Colors.grey.shade200, // Optionnel : fond si image vide
+              backgroundImage: NetworkImage(
+                restaurant.restaurantLogo ?? '',
               ),
             ),
           ),
+
           Container(
             decoration: const BoxDecoration(
               color: Colors.white,
@@ -58,61 +53,82 @@ class OrderDetailsScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Commande de le QG',
-                        style: TextStyles.titleOrderDetails),
+                    Text(
+                      'Commande de ${restaurant.restaurantName ?? "le restaurant"}',
+                      style: TextStyles.titleOrderDetails,
+                    ),
                     InkWell(
                       onTap: () {
-                        makePhoneCall("0123456789");
+                        if (restaurant.restaurantPhone != null) {
+                          makePhoneCall(restaurant.restaurantPhone!);
+                        }
                       },
                       child: CircleAvatar(
                         backgroundColor: ColorsManager.primaryColor,
-                        child: Icon(Icons.phone, color: ColorsManager.white),
+                        child: const Icon(Icons.phone, color: Colors.white),
                       ),
                     )
                   ],
                 ),
                 verticalSpace(40),
-                const InfoRow(
-                    label: "Adresse du restaurant :",
-                    value: "123 Rue Lafayette, Clichy"),
-                const InfoRow(
-                    label: "Adresse de livraison :",
-                    value: "1 Rue de la Dhuys, 93470 Coubron"),
-                const InfoRow(label: "Temps estimé :", value: "30 min"),
-                const InfoRow(label: "Montant :", value: "15€"),
-                const InfoRow(label: "Distance :", value: "1.2 km"),
-                const InfoRow(label: "Contenu :", value: "2 Burgers, 1 Pizza"),
-                const InfoRow(
-                    label: "Heure estimée de livraison :", value: "11:45min"),
+                InfoRow(
+                  label: "Adresse du restaurant :",
+                  value: restaurant.restaurantAddress ?? "Non disponible",
+                ),
+                InfoRow(
+                  label: "Adresse de livraison :",
+                  value: order.address,
+                ),
+                InfoRow(
+                  label: "Temps estimé :",
+                  value: "${restaurant.approximateDeliveryTime ?? 0} min",
+                ),
+                InfoRow(
+                  label: "Montant :",
+                  value: "${order.totalAmount.toStringAsFixed(2)} €",
+                ),
+                InfoRow(
+                  label: "Distance :",
+                  value: "1.2 km", // Tu peux la calculer plus tard si besoin
+                ),
+                InfoRow(
+                  label: "Contenu :",
+                  value: "${order.quantity} article(s)",
+                ),
+                InfoRow(
+                  label: "Heure estimée de livraison :",
+                  value: order.createdAt.substring(11, 16), // Extrait HH:mm
+                ),
                 const SizedBox(height: 30),
                 AppMainButton(
-                    buttonText: "M'attendre",
-                    onPressed: () {
-                      showDialog(context: context, builder: (_) {
+                  buttonText: "M’attribuer",
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (_) {
                         return AppConfirmation(
+                          content:
+                          "Souhaitez-vous vraiment attribuer la commande de '${restaurant.restaurantName ?? "le restaurant"} ?",
+                          buttonTextOne: "Attribuer",
+                          buttonTextTwo: "Annuler",
+                          fontStyleButton: TextStyles.titleButton.copyWith(
+                            color: ColorsManager.white,
+                          ),
+                          fontStyleButtonTwo:
+                          TextStyles.titleButton.copyWith(
+                            color: ColorsManager.primaryColor,
+                          ),
                           onPressedOne: () {
-                            context.pushNamed(
-                              Routes.attributeToMe,
-                            );
-                            // Add your logic for "M'attendre" button here
+                            context.pushNamed(Routes.attributeToMe);
                           },
                           onPressedTwo: () {
                             context.pop();
                           },
-                        content:
-                            'Souhaitez vous vraiment attribuer la commande de ‘leQG’ ?',
-                        buttonTextOne: 'Attribuer',
-                        buttonTextTwo: 'Annuler',
-                        fontStyleButton: TextStyles.titleButton.copyWith(
-                          color: ColorsManager.white,
-                        ),
-                      
-                        fontStyleButtonTwo: TextStyles.titleButton.copyWith(
-                          color: ColorsManager.primaryColor,
-                        ),
-                      );
-                      });
-                    }),
+                        );
+                      },
+                    );
+                  },
+                ),
                 const SizedBox(height: 10),
                 AppMainButton(
                   textStyle: TextStyles.titleButton.copyWith(
@@ -122,7 +138,9 @@ class OrderDetailsScreen extends StatelessWidget {
                   buttonText: "Ignorer",
                   colorBorder: ColorsManager.primaryColor,
                   buttonHeight: 55.h,
-                  onPressed: () {},
+                  onPressed: () {
+                    context.pop();
+                  },
                 ),
               ],
             ),

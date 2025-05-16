@@ -58,7 +58,7 @@ abstract class ApiService {
 
   @retrofit.Headers({
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMwMjg1MywiZXhwIjoxNzQ3MzA2NDUzfQ.gI4OiMIVyzXfLDgYtDZklOWcQQCYLSOnWL8XjS9BjdY',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiZW1haWwiOiJ0ZXN0N0B0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQwNTI4OCwiZXhwIjoxNzQ3NDkxNjg4fQ.N6PHVn67BrtzEAXfMwxVxu8B14D6btqHiPJYZBZoAOg',
   })
   //get all orders
   @GET(ApiConstants.allOrders)
