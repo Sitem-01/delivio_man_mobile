@@ -33,6 +33,10 @@ class Routes {
   //not yet done
 
   static const String walletScreen = '/order-details-screen';
+
+  
+  static const String editprofileScreen = '/edit-profile-screen';
+
   static const String orderDetailsScreen = '/orderdetailsscreen';
   static const String orderinterne = '/orderinternscreen';
   static const String orderDetailsScreen2 = '/orderdetailscreen2';

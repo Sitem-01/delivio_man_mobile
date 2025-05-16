@@ -4,8 +4,12 @@ import 'package:delivio_delivery_man/features/localisation/logic/localisation_cu
 import 'package:delivio_delivery_man/features/localisation/logic/localisation_service.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/repo/orders_repo.dart';
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
+import 'package:delivio_delivery_man/features/profile/data/repo/profile_repo.dart';
+import 'package:delivio_delivery_man/features/profile/logic/profile_cubit.dart';
+
 import 'package:delivio_delivery_man/features/porfits/data/repo/profits_repo.dart';
 import 'package:delivio_delivery_man/features/porfits/logic/profit_cubit.dart';
+
 
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -52,6 +56,10 @@ getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
 //orders
   getIt.registerLazySingleton(() => OrdersRepo(getIt()));
   getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
+
+  // Profile
+  getIt.registerLazySingleton(() => ProfileRepository(getIt()));
+  getIt.registerLazySingleton(() => ProfileCubit(getIt()));
 }
 
 

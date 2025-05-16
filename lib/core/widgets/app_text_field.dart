@@ -22,6 +22,10 @@ class AppTextFormField extends StatelessWidget {
   final bool enabled;
   final InputDecoration? decoration;
   final Color? colorEnabledBorder;
+
+  final bool? obscureText; // Renamed from isObscureText
+  final VoidCallback? onObscureTextToggle; // Add this
+
   final Color? colorFocusedBorder;
   final TextInputType? keyboardType;
   final Function(String)? onChanged;
@@ -29,6 +33,7 @@ class AppTextFormField extends StatelessWidget {
   final Color? colorErrorBorder;
   final TextAlign textAlign;
   final FocusNode? focusNode;
+
 
 
 
@@ -59,13 +64,15 @@ class AppTextFormField extends StatelessWidget {
 
 
 
-
+    this.obscureText, 
+    this.onObscureTextToggle,
 
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      
       controller: controller,
       focusNode: focusNode,
       textAlign: textAlign,
@@ -122,8 +129,8 @@ class AppTextFormField extends StatelessWidget {
         filled: true,
 
       ),
+      obscureText: obscureText ?? false,
 
-      obscureText: isObscureText ?? false,
 
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
