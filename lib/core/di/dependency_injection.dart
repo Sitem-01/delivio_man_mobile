@@ -4,6 +4,8 @@ import 'package:delivio_delivery_man/features/localisation/logic/localisation_cu
 import 'package:delivio_delivery_man/features/localisation/logic/localisation_service.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/repo/orders_repo.dart';
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
+import 'package:delivio_delivery_man/features/porfits/data/repo/profits_repo.dart';
+import 'package:delivio_delivery_man/features/porfits/logic/profit_cubit.dart';
 
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -34,7 +36,7 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton(() => SignupRepo(getIt<Dio>()));
   getIt.registerFactory(() => SignupCubit(getIt()));
 
-getIt.registerLazySingleton(() => LoginRepo(getIt<ApiService>()));
+  getIt.registerLazySingleton(() => LoginRepo(getIt<ApiService>()));
   getIt.registerFactory(() => LoginCubit(getIt()));
 
   getIt.registerLazySingleton(() => LocalisationService());
@@ -42,6 +44,7 @@ getIt.registerLazySingleton(() => LoginRepo(getIt<ApiService>()));
 
   getIt.registerLazySingleton(() => ResetPasswordRepo(getIt<ApiService>()));
   getIt.registerFactory(() => ResetPasswordCubit(getIt()));
+
 
 getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
   getIt.registerFactory(() => NotificationCubit(getIt()));
@@ -51,3 +54,7 @@ getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
   getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
 }
 
+
+  getIt.registerLazySingleton(() => ProfitsRepo(getIt<ApiService>()));
+  getIt.registerFactory(() => ProfitCubit(getIt()));
+}

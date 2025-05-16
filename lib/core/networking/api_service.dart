@@ -9,6 +9,7 @@ import 'package:retrofit/retrofit.dart' as retrofit;
 import '../../features/login/data/models/login_request.dart';
 import '../../features/login/data/models/login_response.dart';
 import '../../features/notifcation/data/model/notification_response.dart';
+import '../../features/porfits/data/models/profits_response.dart';
 import '../../features/reset_password/data/check_email_request.dart';
 import '../../features/reset_password/data/check_email_response.dart';
 import '../../features/reset_password/data/code_verification_request.dart';
@@ -65,5 +66,14 @@ abstract class ApiService {
   Future<OrdersResponse> getAllOrders(
     @Body() OrdersRequest ordersRequest,
       );
+
+  // get all profits
+  @GET(ApiConstants.profits)
+  @retrofit.Headers({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQwNDA2MiwiZXhwIjoxNzQ3NDkwNDYyfQ.6wMNKvpJgUdoF1rRDJbDDKJwTLQN-H-T_uKJAbhkdAY',
+  })
+  Future<ProfitsResponse> getProfits();
+
 
 }

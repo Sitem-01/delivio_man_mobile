@@ -11,4 +11,5 @@ class ApiConstants {
   static const String markAsRead = "delivery-man/mark-notification-as-read";
 
   static const String allOrders = "delivery-man/get-commands";
+  static const String profits="delivery-man/get-profits";
 }
