@@ -1,4 +1,5 @@
 
+import 'package:delivio_delivery_man/core/routing/routes.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,18 +42,9 @@ class ButtonDontHaveAcompte extends StatelessWidget {
                 WidgetSpan(
                   child: GestureDetector(
                     onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => BlocProvider(
-                          create: (_) => SignupCubit(
-                            SignupRepo(
-                              ApiService(
-                                Dio()..options.baseUrl = ApiConstants.apiBaseUrl,
-                              ) as Dio,
-                            ),
-                          ),
-                          child: const SignupScreen(),
-                        ),
-                      ));
+                      Navigator.of(context).pushNamed(Routes.signupScreen
+
+                      );
                     },
                     child: Text(
                       S.of(context).creer_compte,

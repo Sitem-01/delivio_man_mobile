@@ -60,7 +60,7 @@ getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
   // Profile
   getIt.registerLazySingleton(() => ProfileRepository(getIt()));
   getIt.registerLazySingleton(() => ProfileCubit(getIt()));
-}
+
 
 
   getIt.registerLazySingleton(() => ProfitsRepo(getIt<ApiService>()));

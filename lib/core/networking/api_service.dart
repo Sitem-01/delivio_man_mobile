@@ -125,7 +125,7 @@ abstract class ApiService {
   })
   Future<ProfileResponse> updateEmail(@Body() EmailUpdateRequest request);
 
-      );
+
 
   // get all profits
   @GET(ApiConstants.profits)
