@@ -5,20 +5,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RestaurantCard extends StatelessWidget {
-  final String imageUrl;
-  final String name;
-  final String address;
-  final String deliveryTime;
-  final String price;
+  final String  ? imageUrl;
+  final String ? name;
+  final String  ?address;
+  final String ? deliveryTime;
+  final String  ?price;
   final VoidCallback? onPressed;
+  final bool ? interne ;
 
   const RestaurantCard({
     super.key,
-    required this.imageUrl,
+     this.imageUrl,
     required this.name,
     required this.address,
     required this.deliveryTime,
     required this.price,
+    this.interne,
     this.onPressed,
   });
 
@@ -27,6 +29,7 @@ class RestaurantCard extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 30.h),
       child: Card(
+        color: ColorsManager.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -37,14 +40,14 @@ class RestaurantCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Circle image
-                  ClipOval(
+         interne == false ?         ClipOval(
                     child: Image.network(
-                      imageUrl,
+                      imageUrl.toString(),
                       width: 50.w,
                       height: 50.h,
                       fit: BoxFit.cover,
                     ),
-                  ),
+                  ) : const SizedBox.shrink(),
                   SizedBox(width: 12.w),
 
                   // Info section
@@ -57,21 +60,21 @@ class RestaurantCard extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                name,
+                                name.toString(),
                                 style: TextStyles.subTitleLocalisationscreen
                                     .copyWith(
                                         color: ColorsManager.primaryColorDark),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Text(price, style: TextStyles.titleRestaurantName),
+                            Text(price.toString(), style:  interne  == false ? TextStyles.titleRestaurantName :TextStyles.createdAtOrdersIntern),
                           ],
                         ),
                         SizedBox(height: 4.h),
 
                         // Address
                         Text(
-                          address,
+                          address.toString(),
                           style: TextStyles.restaurantAdresse,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -95,7 +98,7 @@ class RestaurantCard extends StatelessWidget {
                                 height: 14.h,
                               ),
                               SizedBox(width: 5.w),
-                              Text(deliveryTime,
+                              Text(deliveryTime.toString(),
                                   style: TextStyles.deliveryTime),
                             ],
                           ),

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'generated/l10n.dart';
 
 class DelivioApp extends StatelessWidget {
@@ -38,7 +39,14 @@ class DelivioApp extends StatelessWidget {
               ),
               onGenerateRoute: appRouter.generateRoute,
               debugShowCheckedModeBanner: false,
-              initialRoute: Routes.profileScreen,
+
+
+
+
+
+              initialRoute: Routes.splashScreen,
+
+
             );
           },
         ),

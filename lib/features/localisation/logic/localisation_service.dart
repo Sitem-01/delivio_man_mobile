@@ -5,26 +5,26 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalisationService {
-   final Dio _dio = Dio();
+  final Dio _dio = Dio();
   final String _apiKey = 'AIzaSyDFUn6EuiuNTZ0TsETQ-BhCpmMcvOA7FME';
- Future<String> getCurrentAddress() async {
-  try {
-    Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
+  Future<String> getCurrentAddress() async {
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
 
-    List<Placemark> placemarks = await placemarkFromCoordinates(
-      position.latitude,
-      position.longitude,
-    );
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
 
-    final place = placemarks.first;
-    return "${place.street}, ${place.locality}, ${place.postalCode}, ${place.country}";
-  } catch (e) {
-    print("❌ Erreur dans getCurrentAddress: $e");
-    rethrow; // pour que l'erreur soit attrapée dans getCurrentLocation
+      final place = placemarks.first;
+      return "${place.street}, ${place.locality}, ${place.postalCode}, ${place.country}";
+    } catch (e) {
+      print("❌ Erreur dans getCurrentAddress: $e");
+      rethrow; // pour que l'erreur soit attrapée dans getCurrentLocation
+    }
   }
-}
 
 
   /* Future<String> getCurrentAddress() async {

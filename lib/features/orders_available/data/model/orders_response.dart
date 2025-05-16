@@ -4,7 +4,7 @@ part 'orders_response.g.dart';
 
 @JsonSerializable()
 class OrdersResponse {
-  final bool status;
+  final bool  status;
   final List<Order> data;
   final Meta meta;
 

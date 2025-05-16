@@ -82,7 +82,7 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                                   textAlign: TextAlign.center,
                                 ),
                                 content:
-                                    "Pour utiliser cette fonctionnalité, vous devez activer la localisation dans les paramètres de votre appareil.",
+                                "Pour utiliser cette fonctionnalité, vous devez activer la localisation dans les paramètres de votre appareil.",
                                 button: AppMainButton(
                                   buttonText: "Fermer",
                                   colorBorder: ColorsManager.white,
@@ -102,7 +102,7 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                     enabledBorder: const OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(6)),
                       borderSide:
-                          BorderSide(color: ColorsManager.white, width: 1),
+                      BorderSide(color: ColorsManager.white, width: 1),
                     ),
                     suffixIcon: IconButton(
                       icon: const Icon(Icons.location_on,
@@ -124,7 +124,7 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                       context.pushNamed(Routes.ordersAvailableScreen,
                           arguments: _controller.text);
                     } else {
-                      
+
                     }
                   },
                 ),
@@ -135,7 +135,7 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                   initial: () => const SizedBox(),
                   loading: () => const CircularProgressIndicator(),
                   error: (message) => const SizedBox(),
-                  
+
                   loaded: (address, suggestions) {
                     if (_controller.text.isEmpty) {
                       // Ne pas surcharger le champ si l'utilisateur a déjà tapé quelque chose
@@ -150,14 +150,14 @@ class _LocalisationScreenState extends State<LocalisationScreen> {
                               style: const TextStyle(color: Colors.white)),
                           verticalSpace(10),
                           ...suggestions.map((s) => ListTile(
-                                title: Text(s,
-                                    style:
-                                        const TextStyle(color: Colors.white)),
-                                onTap: () {
-                                  _controller.text = s;
-                                  cubit.selectSuggestion(s);
-                                },
-                              )),
+                            title: Text(s,
+                                style:
+                                const TextStyle(color: Colors.white)),
+                            onTap: () {
+                              _controller.text = s;
+                              cubit.selectSuggestion(s);
+                            },
+                          )),
                         ],
                       ],
                     );
