@@ -40,10 +40,7 @@ class DelivioApp extends StatelessWidget {
               onGenerateRoute: appRouter.generateRoute,
               debugShowCheckedModeBanner: false,
 
-
-
-
-              initialRoute: Routes.signupScreen,
+              initialRoute: Routes.profitScreen,
             );
           },
         ),
