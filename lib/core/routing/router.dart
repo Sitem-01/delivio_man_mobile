@@ -62,14 +62,12 @@ class AppRouter {
             child: const OrdersInterne(),
           ),
         );
+
       case Routes.orderDetailsScreen:
-
+        final order = settings.arguments as Order;
         return MaterialPageRoute(
-          builder: (_) =>  OrderDetailsScreen(
-
-          ),
+          builder: (_) => OrderDetailsScreen(order: order),
         );
-
 
       case Routes.splashScreen:
         return MaterialPageRoute(builder: (_) => const SplashScreen());

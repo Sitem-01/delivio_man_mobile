@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:delivio_delivery_man/core/helpers/shared_preference_helper.dart';
@@ -7,38 +6,19 @@ import 'localisation_service.dart';
 import 'localisation_state.dart';
 
 class LocalisationCubit extends Cubit<LocalisationState> {
-
   final LocalisationService service;
-   String? address;
+  String? address;
 
-  LocalisationCubit(this.service ) : super(const LocalisationState.initial());
-
-  
+  LocalisationCubit(this.service) : super(const LocalisationState.initial());
 
   Future<void> loadSavedAddress() async {
     emit(const LocalisationState.loading());
     final address = await service.getSavedAddress();
     emit(LocalisationState.loaded(address ?? '', []));
   }
-double? latitude;
-double? longitude;
 
-/* Future<void> getCurrentLocation() async {
-  emit(LocalisationState.loading());
-  try {
-    Position position = await Geolocator.getCurrentPosition();
-    print(latitude) ;
-    print(longitude)  ;
-    latitude = position.latitude;
-    longitude = position.longitude;
-
-     address = await service.getCurrentAddress();
-    emit(LocalisationState.loaded(address, []));
-  } catch (e) {
-    emit(LocalisationState.error("Erreur de localisation"));
-  }
-} */
-
+  double? latitude;
+  double? longitude;
 
   Future<void> getCurrentLocation() async {
     emit(LocalisationState.loading());

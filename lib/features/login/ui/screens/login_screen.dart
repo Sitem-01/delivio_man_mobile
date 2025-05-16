@@ -30,7 +30,7 @@ class LoginScreen extends StatelessWidget {
               final int? role = prefs.getInt('user_role');
 
               if (role == 1) {
-                Navigator.pushReplacementNamed(context, '/ordersScreen');
+                Navigator.pushReplacementNamed(context, '/orderinternscreen');
               } else if (role == 2) {
                 Navigator.pushReplacementNamed(context, '/localisationScreen');
               } else {

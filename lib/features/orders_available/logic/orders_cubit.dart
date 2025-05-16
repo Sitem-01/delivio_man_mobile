@@ -35,6 +35,7 @@ String formatTime(String isoString) {
       final long = SharedPreferencesHelper().getDouble('longitude');
 
       if (lat == null || long == null) {
+        print("+++++++${lat}+ +++++ ${long} ");
         emit(const OrdersState.error(error: 'Location data not found.'));
         return;
       }
@@ -55,10 +56,14 @@ String formatTime(String isoString) {
           }
         },
         failure: (error) {
+          print(lat.toString()) ;
+          print(long.toString()) ;
           emit(OrdersState.error(error: error.toString()));
+
         },
       );
     } catch (e) {
+
       emit(OrdersState.error(error: e.toString()));
     }
   }

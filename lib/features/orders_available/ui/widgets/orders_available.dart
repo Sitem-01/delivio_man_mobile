@@ -1,4 +1,6 @@
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
+import 'package:delivio_delivery_man/core/routing/routes.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
 import 'package:delivio_delivery_man/core/widgets/app_restaurant_card.dart';
 import 'package:delivio_delivery_man/features/orders_available/logic/orders_cubit.dart';
@@ -97,6 +99,7 @@ class _OrdersAppState extends State<OrdersApp> {
                         final restaurant = order.restaurant;
 
                         return RestaurantCard(
+                          interne: false,
                           imageUrl: restaurant.restaurantLogo ?? '',
                           name:
                               restaurant.restaurantName ?? 'Nom non disponible',
@@ -105,7 +108,7 @@ class _OrdersAppState extends State<OrdersApp> {
                               '${restaurant.approximateDeliveryTime ?? 0} min',
                           price: '${order.totalAmount.toStringAsFixed(2)} €',
                           onPressed: () {
-                            // TODO: Add navigation to order details
+                            context.pushNamed(Routes.orderDetailsScreen,arguments: order) ;
                           },
                         );
                       },

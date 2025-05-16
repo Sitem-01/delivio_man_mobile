@@ -1,3 +1,5 @@
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
+import 'package:delivio_delivery_man/core/routing/routes.dart';
 import 'package:delivio_delivery_man/core/widgets/app_restaurant_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -112,7 +114,7 @@ class _OrdersInterneWidgetState extends State<OrdersInterneWidget> {
                               .formatTime(order.createdAt),
                           onPressed: () {
                             print("Order ID: ${order.createdAt}");
-                            // TODO: Add navigation to order details
+                           context.pushNamed(Routes.orderDetailsScreen) ;
                           },
                         );
                       },
