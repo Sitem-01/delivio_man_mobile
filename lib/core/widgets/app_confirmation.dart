@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';

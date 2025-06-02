@@ -8,12 +8,10 @@ part of 'phone_update_request.dart';
 
 PhoneUpdateRequest _$PhoneUpdateRequestFromJson(Map<String, dynamic> json) =>
     PhoneUpdateRequest(
-      phoneNumber: json['phoneNumber'] as String,
-      countryCode: json['countryCode'] as String,
+      phone: json['phone'] as String,
     );
 
 Map<String, dynamic> _$PhoneUpdateRequestToJson(PhoneUpdateRequest instance) =>
     <String, dynamic>{
-      'phoneNumber': instance.phoneNumber,
-      'countryCode': instance.countryCode,
+      'phone': instance.phone,
     };

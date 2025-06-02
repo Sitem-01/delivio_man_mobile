@@ -26,6 +26,7 @@ import '../../features/notifcation/logic/notification_cubit.dart';
 import '../../features/notifcation/ui/screens/notification_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
 
+import '../../features/profile/ui/screens/update_done.dart';
 import '../../features/reset_password/logic/reset_password_cubit.dart';
 import '../../features/reset_password/ui/screens/code_verify_screen.dart';
 import '../../features/reset_password/ui/screens/new_password_screen.dart';
@@ -97,6 +98,8 @@ class AppRouter {
 
       case Routes.UserChoiceScreen:
         return MaterialPageRoute(builder: (_) => const UserChoiceScreen());
+       case Routes.editprofileScreen:
+        return MaterialPageRoute(builder: (_) => const UpdateDone());  
 
 
 

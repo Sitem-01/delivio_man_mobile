@@ -1,3 +1,4 @@
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
@@ -11,6 +12,11 @@ import 'package:delivio_delivery_man/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/helpers/path_images.dart';
+import '../../../../core/routing/routes.dart';
+import '../../../../core/widgets/app_dialog.dart';
+import '../../../../core/widgets/loading_widget.dart';
 
 class PasswordEditWidget extends StatefulWidget {
   const PasswordEditWidget({super.key});
@@ -54,20 +60,28 @@ class _PasswordEditWidgetState extends State<PasswordEditWidget> {
                 child: BlocConsumer<ProfileCubit, ProfileState>(
                   listener: (context, state) {
                     if (state is PasswordUpdateSuccess) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("updated password")),
-                      );
-                      Navigator.pop(context);
+                      context.pushNamed(Routes.editprofileScreen); 
                     }
                     if (state is PasswordUpdateError) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.error)),
-                      );
+                      showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content: state.apiErrorModel.meta!.message.toString() ?? "An error occurred", 
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
                     }
                   },
                   builder: (context, state) {
                     if (state is PasswordUpdateLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(child: LoadingWidget());
                     }
 
                     return Form(

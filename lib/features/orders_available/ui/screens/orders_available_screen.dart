@@ -1,3 +1,6 @@
+
+
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
@@ -6,6 +9,10 @@ import 'package:delivio_delivery_man/features/orders_available/ui/widgets/orders
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delivio_delivery_man/core/widgets/app_bottom_navbar.dart';
+
+import '../../../../core/helpers/path_images.dart';
+import '../../../../core/routing/routes.dart';
+import '../../../../core/widgets/app_bar_notification.dart';
 
 class OrdersAvailableScreen extends StatelessWidget {
   const OrdersAvailableScreen({super.key});
@@ -18,17 +25,15 @@ class OrdersAvailableScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              const TopBar(
-                profileImageAsset: 'assets/images/png/profile.png',
-                onNotificationTap: null,
-              ),
+               AppBarNotification(
+               ) ,
               verticalSpace(20.h),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 30.h),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    "Hi Alex,\nles commandes vous attends !",
+                    "les commandes vous attends !",
                     style: TextStyles.titleDescription
                         .copyWith(color: ColorsManager.primaryColorDark),
                   ),

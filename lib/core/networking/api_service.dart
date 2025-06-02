@@ -55,7 +55,7 @@ abstract class ApiService {
   @retrofit.GET(ApiConstants.getNotification)
   @retrofit.Headers({
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiZW1haWwiOiJ0ZXN0N0B0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzMxNTkxNSwiZXhwIjoxNzQ3MzE5NTE1fQ._AVZU7g8xt1WLUw3beEQQwcgz6CdgyT4VsEi8yI_Xqo',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<NotificationResponse> getNotification();
 
@@ -67,7 +67,7 @@ abstract class ApiService {
 
   @retrofit.Headers({
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiZW1haWwiOiJ0ZXN0N0B0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQwNTI4OCwiZXhwIjoxNzQ3NDkxNjg4fQ.N6PHVn67BrtzEAXfMwxVxu8B14D6btqHiPJYZBZoAOg',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
 
   })
   //get all orders
@@ -82,7 +82,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzExODM2LCJleHAiOjE3NDczMTU0MzZ9.lVtCxyxhd5-TeVANQOnp-VQf5BkGP6QKmseduRh2J_g',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfileResponse> getUserData();
 
@@ -92,7 +92,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzA0NTA1LCJleHAiOjE3NDczMDgxMDV9.xy_TzSJu-FMPGecdobuh1wRt3a9Wzf9kjRph_MI2SlI',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfileResponse> updatePassword(
     @Body() PasswordUpdateRequest request,
@@ -103,7 +103,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzAwNzM2LCJleHAiOjE3NDczMDQzMzZ9.Ix2xwFf_O71Tru7kzyEq7gqylcQKAwi7zWiSfDki8uM',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfileResponse> updatePhoneNumber(@Body() PhoneUpdateRequest request);
 
@@ -112,7 +112,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzAwNzM2LCJleHAiOjE3NDczMDQzMzZ9.Ix2xwFf_O71Tru7kzyEq7gqylcQKAwi7zWiSfDki8uM',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfileResponse> updateUsername(@Body() UsernameUpdateRequest request);
 
@@ -121,7 +121,7 @@ abstract class ApiService {
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
-        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidGVzdDY5QHRlc3QuY29tIiwicm9sZSI6IkRFTElWRVJZIiwiaWF0IjoxNzQ3MzA4MDM2LCJleHAiOjE3NDczMTE2MzZ9.IAka76urfhpif95nYxVDG0aWUDBKNoCkMuOO0aBDAc8',
+        'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfileResponse> updateEmail(@Body() EmailUpdateRequest request);
 
@@ -131,7 +131,7 @@ abstract class ApiService {
   @GET(ApiConstants.profits)
   @retrofit.Headers({
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsImVtYWlsIjoidGVzdDMwMEB0ZXN0LmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQwNDA2MiwiZXhwIjoxNzQ3NDkwNDYyfQ.6wMNKvpJgUdoF1rRDJbDDKJwTLQN-H-T_uKJAbhkdAY',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjQsImVtYWlsIjoiYW1yaS5zbGltQHlhaG9vLmNvbSIsInJvbGUiOiJERUxJVkVSWSIsImlhdCI6MTc0NzQ5Mzg0NiwiZXhwIjoxNzQ4MDk4NjQ2fQ.I_AmNvY60cGwuKYS5fbIJnrvf-gikyxQzRy9-Apv0HE',
   })
   Future<ProfitsResponse> getProfits();
 

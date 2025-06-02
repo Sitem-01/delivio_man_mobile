@@ -58,7 +58,7 @@ getIt.registerLazySingleton(() => NotificationRepo(getIt<ApiService>()));
   getIt.registerFactory(() => OrdersCubit(getIt(), getIt()));
 
   // Profile
-  getIt.registerLazySingleton(() => ProfileRepository(getIt()));
+  getIt.registerLazySingleton(() => ProfileRepository(getIt(), getIt()));
   getIt.registerLazySingleton(() => ProfileCubit(getIt()));
 
 

@@ -1,4 +1,5 @@
 
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:delivio_delivery_man/features/login/data/models/login_request.dart';
 import 'package:delivio_delivery_man/features/login/data/repo/login_repo.dart';
 import 'package:flutter/material.dart';
@@ -32,16 +33,22 @@ class LoginCubit extends Cubit<LoginState> {
         success: (loginResponse) {
           emit(LoginState.success(loginResponse));
         },
-        failure: (error) {
+        failure: (apiErrorModel) {
 
-          emit(const LoginState.error(error: 'Mot de passe incorrect !'));
-          Future.microtask(() {
+          emit( LoginState.loginError(apiErrorModel));
+          /* Future.microtask(() {
             formKey.currentState?.validate();
-          });
+          }); */
         },
       );
     } catch (e) {
-      emit(const LoginState.error(error: '404'));
+      emit( LoginState.loginError(ApiErrorModel( 
+        
+        error: "An unexpected error occurred: ${e.toString()}",
+        meta: Meta(
+        
+        message: "An unexpected error occurred: ${e.toString()}",
+      ))));
 
     }
   }

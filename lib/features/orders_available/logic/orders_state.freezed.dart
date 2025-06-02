@@ -22,7 +22,7 @@ mixin _$OrdersState {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -31,7 +31,7 @@ mixin _$OrdersState {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -40,35 +40,35 @@ mixin _$OrdersState {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -140,7 +140,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) {
     return initial();
   }
@@ -152,7 +152,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) {
     return initial?.call();
   }
@@ -164,7 +164,7 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -177,10 +177,10 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) {
     return initial(this);
   }
@@ -189,10 +189,10 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) {
     return initial?.call(this);
   }
@@ -201,10 +201,10 @@ class _$InitialImpl with DiagnosticableTreeMixin implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -236,7 +236,7 @@ class __$$LoadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
+class _$LoadingImpl with DiagnosticableTreeMixin implements Loading {
   const _$LoadingImpl();
 
   @override
@@ -266,7 +266,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) {
     return loading();
   }
@@ -278,7 +278,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) {
     return loading?.call();
   }
@@ -290,7 +290,7 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -303,10 +303,10 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) {
     return loading(this);
   }
@@ -315,10 +315,10 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) {
     return loading?.call(this);
   }
@@ -327,10 +327,10 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -340,8 +340,8 @@ class _$LoadingImpl with DiagnosticableTreeMixin implements _Loading {
   }
 }
 
-abstract class _Loading implements OrdersState {
-  const factory _Loading() = _$LoadingImpl;
+abstract class Loading implements OrdersState {
+  const factory Loading() = _$LoadingImpl;
 }
 
 /// @nodoc
@@ -377,7 +377,7 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
+class _$SuccessImpl with DiagnosticableTreeMixin implements Success {
   const _$SuccessImpl(this.ordersResponse);
 
   @override
@@ -421,7 +421,7 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) {
     return success(ordersResponse);
   }
@@ -433,7 +433,7 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) {
     return success?.call(ordersResponse);
   }
@@ -445,7 +445,7 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -458,10 +458,10 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) {
     return success(this);
   }
@@ -470,10 +470,10 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) {
     return success?.call(this);
   }
@@ -482,10 +482,10 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -495,8 +495,8 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
   }
 }
 
-abstract class _Success implements OrdersState {
-  const factory _Success(final OrdersResponse ordersResponse) = _$SuccessImpl;
+abstract class Success implements OrdersState {
+  const factory Success(final OrdersResponse ordersResponse) = _$SuccessImpl;
 
   OrdersResponse get ordersResponse;
   @JsonKey(ignore: true)
@@ -552,7 +552,7 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) {
     return empty();
   }
@@ -564,7 +564,7 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) {
     return empty?.call();
   }
@@ -576,7 +576,7 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) {
     if (empty != null) {
@@ -589,10 +589,10 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) {
     return empty(this);
   }
@@ -601,10 +601,10 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) {
     return empty?.call(this);
   }
@@ -613,10 +613,10 @@ class _$EmptyImpl with DiagnosticableTreeMixin implements _Empty {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) {
     if (empty != null) {
@@ -636,7 +636,7 @@ abstract class _$$ErrorImplCopyWith<$Res> {
           _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
       __$$ErrorImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String error});
+  $Res call({ApiErrorModel apiErrorModel});
 }
 
 /// @nodoc
@@ -650,28 +650,28 @@ class __$$ErrorImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? error = null,
+    Object? apiErrorModel = null,
   }) {
     return _then(_$ErrorImpl(
-      error: null == error
-          ? _value.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as String,
+      null == apiErrorModel
+          ? _value.apiErrorModel
+          : apiErrorModel // ignore: cast_nullable_to_non_nullable
+              as ApiErrorModel,
     ));
   }
 }
 
 /// @nodoc
 
-class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
-  const _$ErrorImpl({required this.error});
+class _$ErrorImpl with DiagnosticableTreeMixin implements Error {
+  const _$ErrorImpl(this.apiErrorModel);
 
   @override
-  final String error;
+  final ApiErrorModel apiErrorModel;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'OrdersState.error(error: $error)';
+    return 'OrdersState.error(apiErrorModel: $apiErrorModel)';
   }
 
   @override
@@ -679,7 +679,7 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('type', 'OrdersState.error'))
-      ..add(DiagnosticsProperty('error', error));
+      ..add(DiagnosticsProperty('apiErrorModel', apiErrorModel));
   }
 
   @override
@@ -687,11 +687,12 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ErrorImpl &&
-            (identical(other.error, error) || other.error == error));
+            (identical(other.apiErrorModel, apiErrorModel) ||
+                other.apiErrorModel == apiErrorModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error);
+  int get hashCode => Object.hash(runtimeType, apiErrorModel);
 
   @JsonKey(ignore: true)
   @override
@@ -706,9 +707,9 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     required TResult Function() loading,
     required TResult Function(OrdersResponse ordersResponse) success,
     required TResult Function() empty,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel apiErrorModel) error,
   }) {
-    return error(this.error);
+    return error(apiErrorModel);
   }
 
   @override
@@ -718,9 +719,9 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     TResult? Function()? loading,
     TResult? Function(OrdersResponse ordersResponse)? success,
     TResult? Function()? empty,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel apiErrorModel)? error,
   }) {
-    return error?.call(this.error);
+    return error?.call(apiErrorModel);
   }
 
   @override
@@ -730,11 +731,11 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
     TResult Function()? loading,
     TResult Function(OrdersResponse ordersResponse)? success,
     TResult Function()? empty,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel apiErrorModel)? error,
     required TResult orElse(),
   }) {
     if (error != null) {
-      return error(this.error);
+      return error(apiErrorModel);
     }
     return orElse();
   }
@@ -743,10 +744,10 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Success value) success,
     required TResult Function(_Empty value) empty,
-    required TResult Function(_Error value) error,
+    required TResult Function(Error value) error,
   }) {
     return error(this);
   }
@@ -755,10 +756,10 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Success value)? success,
     TResult? Function(_Empty value)? empty,
-    TResult? Function(_Error value)? error,
+    TResult? Function(Error value)? error,
   }) {
     return error?.call(this);
   }
@@ -767,10 +768,10 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(Loading value)? loading,
+    TResult Function(Success value)? success,
     TResult Function(_Empty value)? empty,
-    TResult Function(_Error value)? error,
+    TResult Function(Error value)? error,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -780,10 +781,10 @@ class _$ErrorImpl with DiagnosticableTreeMixin implements _Error {
   }
 }
 
-abstract class _Error implements OrdersState {
-  const factory _Error({required final String error}) = _$ErrorImpl;
+abstract class Error implements OrdersState {
+  const factory Error(final ApiErrorModel apiErrorModel) = _$ErrorImpl;
 
-  String get error;
+  ApiErrorModel get apiErrorModel;
   @JsonKey(ignore: true)
   _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;

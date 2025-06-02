@@ -44,7 +44,7 @@ class DelivioApp extends StatelessWidget {
 
 
 
-              initialRoute: Routes.splashScreen,
+              initialRoute: Routes.profileScreen,
 
 
             );

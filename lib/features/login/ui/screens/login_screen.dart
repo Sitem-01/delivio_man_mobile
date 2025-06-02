@@ -1,4 +1,5 @@
 
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/features/login/logic/login_state.dart';
 import 'package:delivio_delivery_man/features/login/ui/widgets/button_dont_have_acompte.dart';
@@ -8,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 
+import '../../../../core/helpers/app_string.dart';
 import '../../../../core/helpers/shared_preference_helper.dart';
+import '../../../../core/widgets/steup.dart';
 import '../../logic/login_cubit.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -40,9 +43,25 @@ class LoginScreen extends StatelessWidget {
                 );
               }
             } else if (state is Error) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(state.error)),
-              );
+              if (state.apiErrorModel.getAllErrorMessages().contains(MessageBackEnd.invalidCredentials)) {
+                setupError(context, state.apiErrorModel, AppString.loginErrorInvalidCredentials ,onPressed: () {
+                  context.pop();
+                });
+              } else if (state.apiErrorModel.getAllErrorMessages().contains(MessageBackEnd.emailNotRegisteredOrInvalidRole)) {
+                setupError(context, state.apiErrorModel , AppString.loginErrorInvalidCredentials , onPressed: () {
+                  context.pop();
+                });
+              } else {
+                // Pour les autres erreurs, on affiche un message générique
+                setupError(context, state.apiErrorModel , 
+                  "Une erreur s'est produite. Veuillez réessayer plus tardddddd.",
+                  onPressed: () {
+                    context.pop();
+                  },
+                );
+              }
+             
+              
             }
           },
           child: SingleChildScrollView(

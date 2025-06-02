@@ -9,11 +9,11 @@ part of 'username_update_request.dart';
 UsernameUpdateRequest _$UsernameUpdateRequestFromJson(
         Map<String, dynamic> json) =>
     UsernameUpdateRequest(
-      username: json['username'] as String,
+      userName: json['username'] as String,
     );
 
 Map<String, dynamic> _$UsernameUpdateRequestToJson(
         UsernameUpdateRequest instance) =>
     <String, dynamic>{
-      'username': instance.username,
+      'username': instance.userName,
     };

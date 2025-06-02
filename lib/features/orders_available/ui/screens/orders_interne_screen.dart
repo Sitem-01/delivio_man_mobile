@@ -30,7 +30,7 @@ const OrdersInterne({ Key? key }) : super(key: key);
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    "Hi Alex,\nles commandes vous attends !",
+                    "les commandes vous attends !",
                     style: TextStyles.titleDescription
                         .copyWith(color: ColorsManager.primaryColorDark),
                   ),

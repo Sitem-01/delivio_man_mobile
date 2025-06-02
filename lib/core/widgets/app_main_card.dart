@@ -41,14 +41,14 @@ class MainStackContainer extends StatelessWidget {
           ),
         ),
         if (onBackPressed != null)
-      Positioned(
+      /* Positioned(
         top: 40.h,
         left: 20.w,
         child: IconButton(
           icon:const Icon(Icons.arrow_back_ios_new, color: ColorsManager.white),
           onPressed: onBackPressed,
         ),
-      ),
+      ), */
         // Add the child widget if provided
         if (child != null) child!,
         Positioned( top: 10.h  , left: 10.h,child: IconButton(onPressed: onBackPressed, icon: Icon(Icons.arrow_back_ios) , color: ColorsManager.white, iconSize: 30,)),

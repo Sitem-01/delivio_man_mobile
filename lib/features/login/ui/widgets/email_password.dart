@@ -33,7 +33,7 @@ class _EmailPasswordState extends State<EmailPassword> {
         final cubit = context.read<LoginCubit>();
 
         final String? errorMessage = state.maybeWhen(
-          error: (error) => error,
+          loginError: (error) => error.getAllErrorMessages(),
           orElse: () => null,
         );
 

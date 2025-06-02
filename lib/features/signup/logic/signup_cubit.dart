@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:delivio_delivery_man/core/helpers/app_string.dart';
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -34,7 +36,10 @@ class SignupCubit extends Cubit<SignupState> {
         final int fileSize = await image.length();
 
         if (fileSize > maxSizeInMB * 1024 * 1024) {
-          emit(const SignupState.error(error: "Image trop volumineuse (max 6 Mo)."));
+          emit( SignupState.error(error: ApiErrorModel(
+            error: "La taille de l'image doit être inférieure à 6 Mo.",
+            meta: Meta(message: "La taille de l'image doit être inférieure à 6 Mo."),
+          )));
           return;
         }
 
@@ -42,11 +47,17 @@ class SignupCubit extends Cubit<SignupState> {
         emit(SignupState.imageUpdated(_selectedImage));
       } else {
         print('Aucune image sélectionnée') ;
-        emit(const SignupState.error(error: "Aucune image sélectionnée."));
+        emit( SignupState.error(error: ApiErrorModel(
+          error: "Aucune image sélectionnée.",
+          meta: Meta(message: "Aucune image sélectionnée."),
+        )));
       }
     } catch (e) {
        print('Erreur lors de la sélection de limage ') ;
-      emit(SignupState.error(error: "Erreur lors de la sélection de l'image : $e"));
+      emit(SignupState.error(error: ApiErrorModel(
+        error: "Erreur lors de la sélection de l'image : ${e.toString()}",
+        meta: Meta(message: "Erreur lors de la sélection de l'image : ${e.toString()}"),
+      )));
     }
   }
 
@@ -54,13 +65,19 @@ class SignupCubit extends Cubit<SignupState> {
     print("start cubit") ; 
     if (!formKey.currentState!.validate()) {
       print('Veuillez remplir tous les champs correctement ') ;
-      emit(const SignupState.error(error: "Veuillez remplir tous les champs correctement."));
+      emit( SignupState.error(error: ApiErrorModel(
+        error: AppString.signupErrorChamps,
+        meta: Meta(message: AppString.signupErrorChamps),
+      )));
       return;
     }
 
     if (_selectedImage == null) {
       print('Veuillez sélectionner une image de profil') ;
-      emit(const SignupState.error(error: "Veuillez sélectionner une image de profil."));
+      emit( SignupState.error(error: ApiErrorModel(
+        error: AppString.signupErrorImageNotSelected,
+        meta: Meta(message: AppString.signupErrorImageNotSelected),
+      )));
       return;
     }
      print('loading') ;
@@ -96,7 +113,10 @@ class SignupCubit extends Cubit<SignupState> {
         print(languageCodeController.text); 
         print(_selectedImage);
       
-        emit(SignupState.error(error: error.toString()));
+        emit(SignupState.error(error: ApiErrorModel(
+          error:  error.getAllErrorMessages(),
+          meta: Meta(message: error.getAllErrorMessages()),
+        )));
       },
     );
   }

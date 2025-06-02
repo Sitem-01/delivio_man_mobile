@@ -1,4 +1,5 @@
 import 'package:delivio_delivery_man/core/helpers/shared_preference_helper.dart';
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:delivio_delivery_man/features/localisation/logic/localisation_cubit.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/model/orders_request.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/repo/orders_repo.dart';
@@ -36,7 +37,10 @@ String formatTime(String isoString) {
 
       if (lat == null || long == null) {
         print("+++++++${lat}+ +++++ ${long} ");
-        emit(const OrdersState.error(error: 'Location data not found.'));
+        emit( OrdersState.error(ApiErrorModel(
+          meta: Meta(
+            message: "Location not available. Please enable location services.",
+        ))));
         return;
       }
 
@@ -58,13 +62,19 @@ String formatTime(String isoString) {
         failure: (error) {
           print(lat.toString()) ;
           print(long.toString()) ;
-          emit(OrdersState.error(error: error.toString()));
+          emit(OrdersState.error(error));
 
         },
       );
     } catch (e) {
 
-      emit(OrdersState.error(error: e.toString()));
+      emit(OrdersState.error(
+        ApiErrorModel(
+          meta: Meta(
+            message: "An unexpected error occurred: ${e.toString()}",
+          ),
+        ),
+      ));
     }
   }
 }

@@ -1,11 +1,15 @@
 library intl_phone_field;
 
+import 'package:delivio_delivery_man/core/helpers/extensions.dart';
+import 'package:delivio_delivery_man/core/helpers/path_images.dart';
 import 'package:delivio_delivery_man/core/helpers/regex.dart';
 import 'package:delivio_delivery_man/core/helpers/spacing.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
+import 'package:delivio_delivery_man/core/widgets/app_dialog.dart';
 import 'package:delivio_delivery_man/core/widgets/app_main_button.dart';
 import 'package:delivio_delivery_man/core/widgets/app_text_field.dart';
+import 'package:delivio_delivery_man/core/widgets/loading_widget.dart';
 
 import 'package:delivio_delivery_man/features/profile/logic/profile_cubit.dart';
 import 'package:delivio_delivery_man/features/profile/ui/widgets/password_edit.dart';
@@ -16,6 +20,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
+import '../../../../core/networking/api_error_model.dart';
+import '../../../../core/routing/routes.dart';
+import '../../../../core/widgets/steup.dart';
 import '../../logic/profile_state.dart';
 
 class ProfileEditForm extends StatefulWidget {
@@ -38,7 +45,138 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
 
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
-        if (state is Success && state.data != null) {
+        state.whenOrNull(
+          loading: () => const LoadingWidget(),
+          success: (data) {
+            if (data.meta.code != 200) {
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content: "Une erreur est survenue. Veuillez réessayer.",
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
+            } else if (data.data == null) {
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content: "Une erreur est survenue. Veuillez réessayer.",
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
+            }
+          },
+          photoUpdateSuccess: (data) {
+            context.pushNamed(Routes.editprofileScreen);
+          },
+          photoUpdateError: (error) {
+            print(error);
+            if (error == "Size") {
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content:
+                          "La taille de l’image ne doit pas dépasser 6 Mo. Veuillez choisir une image plus légère.",
+                      button: AppMainButton(
+                          buttonText: "Ferme", onPressed: () => context.pop()),
+                    );
+                  });
+            } else {
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content: "Une erreur est survenue. Veuillez réessayer.",
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
+            }
+          },
+          userNameUpdateSuccess: (data) {
+            context.pushNamed(Routes.editprofileScreen);
+          },
+          userNameUpdateError: (error) {
+            if (error == "Username update failed") {
+              context.pushNamed(Routes.profileScreen);
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content:
+                          "Le nom d’utilisateur doit contenir un prénom et un nom.",
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
+            } else {
+              showDialog(
+                  context: context,
+                  builder: (builder) {
+                    return AppDialog(
+                      title: Image.asset(
+                        PathImages.pathImageWarning,
+                        width: 50,
+                        height: 50,
+                      ),
+                      content: "Une erreur est survenue. Veuillez réessayer.",
+                      button: AppMainButton(
+                          buttonText: "Fermer", onPressed: () => context.pop()),
+                    );
+                  });
+            }
+          },
+          error: (error) {
+            setupError(
+              context,
+              error,
+              error.getAllErrorMessages() ??
+                  "Une erreur est survenue. Veuillez réessayer.",
+              onPressed: () {
+                context.pop();
+                context.pushReplacementNamed(
+                  Routes.splashScreen,
+                );
+              },
+            );
+          },
+        );
+  
+
+
+        // update username success
+        /*  if (state is UserNameUpdateSuccess && state.data != null) {
+          // Your existing success listener to update controllers/*  */
           profileCubit.fullNameController.text =
               '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}'
                   .trim();
@@ -46,21 +184,56 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
           profileCubit.phoneController.text = state.data.phone ?? '';
           profileCubit.profileImagePath = state.data.profileImage;
           setState(() {});
-        } else if (state is Error) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.error)),
-          );
-        }
+        } */
+        // update username failre
+        /*  else if (state is UserNameUpdateError) {
+
+        } */
+
+        /*  else if (state is PhotoUpdateSuccess) {
+          context.pushNamed(Routes.editprofileScreen);
+        }  */ /* else if (state is PhotoUpdateError) {
+          if (state.error.contains("Image trop volumineuse")) {
+            profileCubit.loadUserProfile();
+            // ignore: avoid_types_as_parameter_names
+            showDialog(
+                context: context,
+                builder: (builder) {
+                  return AppDialog(
+                    title: Image.asset(PathImages.pathImageWarning , width: 50, height: 50,),
+                    content:
+                        "La taille de l’image ne doit pas dépasser 6 Mo. Veuillez choisir une image plus légère.",
+                        button: AppMainButton(buttonText: "Fermet", onPressed: ()=> context.pop()),
+                  );
+                });
+            
+          }
+        }  */
+
+        /*  else if (state is Error) {
+            if(state.error.contains("Une erreur est survenue")) {
+              showDialog(
+                context: context,
+                builder: (builder) {
+                  return AppDialog(
+                    title: Image.asset(PathImages.pathImageWarning , width: 50, height: 50,),
+                    content:
+                        "La taille de l’image ne doit pas dépasser 6 Mo. Veuillez choisir une image plus légère.",
+                        button: AppMainButton(buttonText: "Fermet", onPressed: ()=> context.pop()),
+                  );
+                });
+            }
+        } */
       },
       builder: (context, state) {
         final profileCubit = context.read<ProfileCubit>();
         if (state is Success && state.data != null && !_hasLoadedProfile) {
           profileCubit.fullNameController.text =
-              '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}'
+              '${state.data.data.firstName ?? ''} ${state.data.data.lastName ?? ''}'
                   .trim();
-          profileCubit.emailController.text = state.data.email ?? '';
-          profileCubit.phoneController.text = state.data.phone ?? '';
-          profileCubit.profileImagePath = state.data.profileImage;
+          profileCubit.emailController.text = state.data.data.email ?? '';
+          profileCubit.phoneController.text = state.data.data.phone ?? '';
+          profileCubit.profileImagePath = state.data.data.profileImage;
           _hasLoadedProfile = true;
         }
 
@@ -295,6 +468,8 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                   buttonText: "Save changes",
                   onPressed: () async {
                     final profileCubit = context.read<ProfileCubit>();
+                    print(profileCubit.selectedImage == null);
+                    ;
                     if (profileCubit.formKey.currentState!.validate()) {
                       final currentUser = profileCubit.currentUser;
                       if (currentUser == null) return;
@@ -306,7 +481,9 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                           profileCubit.fullNameController.text.trim();
                       if (newUsername != currentUser.username) {
                         try {
-                          await profileCubit.updateUsername(newUsername);
+                          await profileCubit.updateUsername(
+                            newUsername,
+                          );
                         } catch (e) {
                           hasError = true;
                         }
@@ -327,14 +504,23 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
                       if (newPhone != currentUser.phone) {
                         try {
                           await profileCubit.updatePhoneNumber(
-                              newPhone, profileCubit.countryCode);
+                            newPhone,
+                          );
+                        } catch (e) {
+                          hasError = true;
+                        }
+                      }
+                      if (profileCubit.selectedImage != null) {
+                        try {
+                          await profileCubit.emitPhotoStates();
                         } catch (e) {
                           hasError = true;
                         }
                       }
 
                       if (!hasError) {
-                        // Optional: Show success message
+                        print("Profile updated successfully");
+                        //   context.pushNamed(Routes.editprofileScreen) ;
                       }
                     }
                   },
@@ -369,4 +555,6 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
       },
     );
   }
+
+  
 }

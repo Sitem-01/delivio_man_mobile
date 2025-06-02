@@ -18,7 +18,7 @@ class NotificationCubit extends Cubit<NotificationState> {
         final isEmpty = data.meta.message.toLowerCase().contains("no notifications found");
         emit(NotificationState.success(data, isEmpty: isEmpty));
       },
-      failure: (error) => emit(NotificationState.error(error: error)),
+      failure: (error) => emit(NotificationState.error(error)),
     );
   }
   void emitStateAsRead( int notificationId) async {
@@ -31,7 +31,7 @@ class NotificationCubit extends Cubit<NotificationState> {
 
         emit(NotificationState.success(data, isEmpty: false));
       },
-      failure: (error) => emit(NotificationState.error(error: error)),
+      failure: (error) => emit(NotificationState.error(error)),
     );
   }
 

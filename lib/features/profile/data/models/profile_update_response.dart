@@ -23,7 +23,7 @@ class ProfileResponse {
 
 @JsonSerializable()
 class Meta {
-  final String message;
+  late final String message;
   final int code;
 
   Meta({

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:delivio_delivery_man/features/reset_password/logic/reset_password_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,11 +58,14 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
           emit(ResetPasswordState.success(checkEmailResponse));
         },
         failure: (error) {
-          emit(ResetPasswordState.error(error: error.toString()));
+          emit(ResetPasswordState.error(error));
         },
       );
     } catch (e) {
-      emit(ResetPasswordState.error(error: 'Error occurred: $e'));
+      emit(ResetPasswordState.error(ApiErrorModel(
+        error: 'Error occurred: $e',
+        meta: Meta(message: 'Error occurred: $e'),
+      )));
     }
   }
 
@@ -92,11 +96,14 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
         },
         failure: (error) {
-          emit(ResetPasswordState.error(error: error.toString()));
+          emit(ResetPasswordState.error(error));
         },
       );
     } catch (e) {
-      emit(ResetPasswordState.error(error: 'Error occurred: $e'));
+      emit(ResetPasswordState.error(ApiErrorModel(
+        error: 'Error occurred: $e',
+        meta: Meta(message: 'Error occurred: $e'),
+      )));
     }
   }
 
@@ -115,18 +122,25 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
           emit(ResetPasswordState.success(newPasswordResponse));
         },
         failure: (error) {
-          emit(ResetPasswordState.error(error: error.toString()));
+          emit(ResetPasswordState.error(error));
         },
       );
     } catch (e) {
-      emit(ResetPasswordState.error(error: 'Error occurred: $e'));
+      emit(ResetPasswordState.error(ApiErrorModel(
+        error: 'Error occurred: $e',
+        meta: Meta(message: 'Error occurred: $e'),
+      )));  
     }
   }
 
   void resendVerificationCode() async {
     if (isInCooldown) {
-      emit(const ResetPasswordState.error(
-          error: 'Please wait for the cooldown to finish.'));
+      emit( ResetPasswordState.error(
+          ApiErrorModel(
+          error: 'Please wait before resending the code.',
+          meta: Meta(message: 'Please wait before resending the code.'),
+        ),
+      ));
       return;
     }
 
@@ -150,11 +164,14 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
           emit(ResetPasswordState.resendSuccess(checkEmailResponse));
         },
         failure: (error) {
-          emit(ResetPasswordState.error(error: error.toString()));
+          emit(ResetPasswordState.error(error));
         },
       );
     } catch (e) {
-      emit(ResetPasswordState.error(error: 'Error occurred: $e'));
+      emit(ResetPasswordState.error(ApiErrorModel(
+        error: 'Error occurred while resending code: $e',
+        meta: Meta(message: 'Error occurred while resending code: $e'),
+      )));
     }
   }
 

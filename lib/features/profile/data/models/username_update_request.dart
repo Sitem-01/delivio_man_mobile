@@ -5,10 +5,10 @@ part 'username_update_request.g.dart';
 @JsonSerializable()
 class UsernameUpdateRequest {
   @JsonKey(name: 'username')
-  final String username;
+  final String userName;
 
   UsernameUpdateRequest({
-    required this.username,
+    required this.userName,
   });
 
   factory UsernameUpdateRequest.fromJson(Map<String, dynamic> json) =>

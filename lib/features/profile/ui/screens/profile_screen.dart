@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/routing/routes.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
   @override
@@ -25,40 +27,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ProfileCubit>();
+
     return Scaffold(
       bottomNavigationBar: const BottomNavigation(selectedIndexOverride: 0),
       backgroundColor: ColorsManager.backgroundColorSignupScreen,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              MainHeaderContainer(
-                onBackPressed: () => context.pop(),
-                onProfileTap: () => context.pop(),
-              ),
-              verticalSpace(30.h),
-              Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    child: BlocBuilder<ProfileCubit, ProfileState>(
-                      builder: (context, state) {
-                        if (state is Loading) {
-                          return const Center(
-                              child: CircularProgressIndicator());
-                        } else if (state is Success) {
+      body: BlocListener<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          switch (state) {
+             case  PhotoUpdateSuccess : 
+                context.pushNamed(Routes.editprofileScreen) ;
+
+          }
+        },
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                MainHeaderContainer(
+                  onBackPressed: () => context.pop(),
+                  onProfileTap: () => context.read<ProfileCubit>().pickImage(),
+                ),
+                verticalSpace(30.h),
+                Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      child: BlocBuilder<ProfileCubit, ProfileState>(
+                        builder: (context, state) {
                           return const ProfileEditForm();
-                        } else if (state is Error) {
-                          return Center(child: Text('Erreur: ${state.error}'));
-                        } else {
-                          return const SizedBox(); // ou un message par défaut
-                        }
-                      },
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              )
-            ],
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ),

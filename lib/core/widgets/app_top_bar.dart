@@ -46,8 +46,8 @@ class TopBar extends StatelessWidget {
               child: badges.Badge(
                 position: badges.BadgePosition.topEnd(top: -7.h, end: -10.w),
                 showBadge: true,
-                badgeContent: Text(
-                  '3',
+                badgeContent: Text( 
+                  '',
                   style: TextStyle(color: Colors.white, fontSize: 10.sp),
                 ),
                 badgeStyle: const badges.BadgeStyle(

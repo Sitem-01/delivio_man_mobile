@@ -9,6 +9,7 @@ import 'package:delivio_delivery_man/core/theming/styles.dart';
 import 'package:delivio_delivery_man/core/widgets/app_main_button.dart';
 import 'package:delivio_delivery_man/core/widgets/app_text_field.dart';
 import 'package:delivio_delivery_man/features/signup/logic/signup_cubit.dart';
+import 'package:delivio_delivery_man/features/signup/ui/widgets/signup_listner.dart';
 import 'package:delivio_delivery_man/generated/l10n.dart';
 import 'package:delivio_delivery_man/features/language/logic/language_cubit.dart';
 import 'package:delivio_delivery_man/features/language/ui/language_screen.dart';
@@ -270,12 +271,12 @@ class _SignupFormState extends State<SignupForm> {
             onPressed: () {
               if (signupCubit.formKey.currentState!.validate()) {
                 signupCubit.emitSignupStates();
-                context.pushNamed(Routes.loginScreen);
+              
               }
             },
           ),
-
-          verticalSpace(20),
+         const  SignupBlocListener()
+         
         ],
       ),
     );

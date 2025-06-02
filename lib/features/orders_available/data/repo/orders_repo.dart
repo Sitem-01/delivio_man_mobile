@@ -1,5 +1,6 @@
 
 
+import 'package:delivio_delivery_man/core/networking/api_error_handler.dart';
 import 'package:delivio_delivery_man/core/networking/api_result.dart';
 import 'package:delivio_delivery_man/core/networking/api_service.dart';
 import 'package:delivio_delivery_man/features/orders_available/data/model/orders_request.dart';
@@ -21,7 +22,7 @@ Future<ApiResult<OrdersResponse>> getAllOrders( OrdersRequest ordersRequest ) as
     );
     return ApiResult.success(response);
   } catch (e) {
-    return ApiResult.failure(e.toString());
+    return ApiResult.failure( ApiErrorHandler.handle(e));
   }
 
 

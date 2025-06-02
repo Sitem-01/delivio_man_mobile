@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:delivio_delivery_man/core/networking/api_constants.dart';
 import 'package:delivio_delivery_man/core/theming/colors.dart';
 import 'package:delivio_delivery_man/core/theming/styles.dart';
@@ -42,31 +44,60 @@ class MainHeaderContainer extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: ColorsManager.white,
-                        border:
-                            Border.all(color: ColorsManager.white, width: 3),
+                        border: Border.all(color: ColorsManager.white, width: 3),
                       ),
                       child: ClipOval(
                         child: BlocBuilder<ProfileCubit, ProfileState>(
                           builder: (context, state) {
-                            String? imageUrl;
-                            if (state is Success && state.data != null) {
-                              imageUrl = state.data.profileImage;
+                            final profileCubit = context.read<ProfileCubit>();
+                            String? imageUrl = profileCubit.currentUser?.profileImage;
+                            File? localFile;
+                            bool isLargeImageError = false;
+
+                            // Vérifie erreur taille image trop grande
+                            if (state is PhotoUpdateError &&
+                                state.apiErrorModel.meta!.message.toString().contains("Image trop volumineuse")) {
+                              isLargeImageError = true;
+                            } else if (state is PhotoPicked) {
+                              localFile = state.file;
                             }
-                            return imageUrl != null
-                                ? Image.network(
-                                    "${ApiConstants.baseUrl}$imageUrl",
-                                    fit: BoxFit.cover,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Image.asset(
-                                      "assets/images/png/profil_image.png",
-                                      fit: BoxFit.cover,
-                                    ),
-                                  )
-                                : Image.asset(
-                                    "assets/images/png/profil_image.png",
-                                    fit: BoxFit.cover,
-                                  );
+
+                            if (isLargeImageError) {
+                              // Image trop volumineuse => afficher image par défaut
+                              return Image.asset(
+                                "assets/images/png/profil_image.png",
+                                fit: BoxFit.cover,
+                              );
+                            } else if (localFile != null) {
+                              // Image locale choisie
+                              return Image.file(
+                                localFile,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Image.asset(
+                                  "assets/images/png/profil_image.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              );
+                            } else if (imageUrl != null &&
+                                imageUrl.isNotEmpty &&
+                                imageUrl != "null") {
+                              // Image backend
+                              final fullUrl = "${ApiConstants.baseUrl}$imageUrl";
+                              return Image.network(
+                                fullUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Image.asset(
+                                  "assets/images/png/profil_image.png",
+                                  fit: BoxFit.cover,
+                                ),
+                              );
+                            } else {
+                              // Pas d'image valide => image par défaut
+                              return Image.asset(
+                                "assets/images/png/profil_image.png",
+                                fit: BoxFit.cover,
+                              );
+                            }
                           },
                         ),
                       ),
@@ -98,34 +129,28 @@ class MainHeaderContainer extends StatelessWidget {
             Positioned(
               top: 260.h,
               left: 28.w,
-              child: Container(
-                width: 96.w,
-                height: 24.h,
-                alignment: Alignment.center,
-                child: BlocBuilder<ProfileCubit, ProfileState>(
-                  builder: (context, state) {
-                    final profileCubit = context.read<ProfileCubit>();
-                    String username = 'Chargement...';
+              child: BlocBuilder<ProfileCubit, ProfileState>(
+                builder: (context, state) {
+                  final profileCubit = context.read<ProfileCubit>();
+                  final currentUser = profileCubit.currentUser;
+                  String username = 'Chargement...';
 
-                    if (state is Success && state.data != null) {
-                      // Get full name from cubit's controller
-                      username = profileCubit.fullNameController.text.isNotEmpty
-                          ? profileCubit.fullNameController.text
-                          : '${state.data.firstName ?? ''} ${state.data.lastName ?? ''}'
-                              .trim();
-                    } else if (state is Error) {
-                      username = 'Erreur';
-                    }
+                  if (currentUser != null) {
+                    final controllerText = profileCubit.fullNameController.text.trim();
+                    username = controllerText.isNotEmpty
+                        ? controllerText
+                        : '${currentUser.firstName ?? ''} ${currentUser.lastName ?? ''}'.trim();
+                  } else if (state is Error) {
+                    username = 'Erreur';
+                  }
 
-                    return Text(
-                      username,
-                      style: TextStyles.titleDescription.copyWith(
-                        color: ColorsManager.primaryColorDark,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    );
-                  },
-                ),
+                  return Text(
+                    username,
+                    style: TextStyles.titleDescription.copyWith(
+                      color: ColorsManager.primaryColorDark,
+                    ),
+                  );
+                },
               ),
             ),
           ],

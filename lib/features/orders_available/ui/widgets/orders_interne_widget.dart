@@ -113,8 +113,8 @@ class _OrdersInterneWidgetState extends State<OrdersInterneWidget> {
                               .read<OrdersCubit>()
                               .formatTime(order.createdAt),
                           onPressed: () {
-                            print("Order ID: ${order.createdAt}");
-                           context.pushNamed(Routes.orderDetailsScreen) ;
+                            
+                           context.pushNamed(Routes.orderDetailsScreen , arguments: order) ;
                           },
                         );
                       },

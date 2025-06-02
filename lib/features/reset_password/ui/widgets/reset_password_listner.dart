@@ -1,5 +1,6 @@
-
+import 'package:delivio_delivery_man/core/helpers/app_string.dart';
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,9 +12,11 @@ import '../../logic/reset_password_state.dart';
 
 class ResetPasswordListner extends StatelessWidget {
   final Widget child;
-  final String navigateTo ;
+  final String navigateTo;
 
-  const ResetPasswordListner({Key? key, required this.child , required this.navigateTo}) : super(key: key);
+  const ResetPasswordListner(
+      {Key? key, required this.child, required this.navigateTo})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +43,17 @@ class ResetPasswordListner extends StatelessWidget {
             showDialog(
               context: context,
               builder: (context) => AppDialog(
-                title: Image.asset(PathImages.pathImageWarning, height: 70, width: 70),
-                content: errorMessage,
+                title: Image.asset(PathImages.pathImageWarning,
+                    height: 70, width: 70),
+                content: errorMessage
+                        .getAllErrorMessages()
+                        .contains(MessageBackEnd.emailInvalid)
+                    ? AppString.resetPasswordErrorEmailInvalid
+                    : errorMessage
+                            .getAllErrorMessages()
+                            .contains(MessageBackEnd.resetPasswordInvalidOtp)
+                        ? AppString.resetPasswordErrorCodeInvalid
+                        : errorMessage.getAllErrorMessages(),
               ),
             );
           },

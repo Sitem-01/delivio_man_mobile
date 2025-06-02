@@ -1,5 +1,6 @@
 
 
+import '../../../../core/networking/api_error_handler.dart';
 import '../../../../core/networking/api_result.dart';
 import '../../../../core/networking/api_service.dart';
 import '../check_email_request.dart';
@@ -20,7 +21,7 @@ class ResetPasswordRepo {
       return ApiResult.success(response);
       
     } catch (e) {
-      return ApiResult.failure(e.toString());
+      return ApiResult.failure(ApiErrorHandler.handle(e));
     }
   }
    Future<ApiResult<CodeVerificationResponse>> codeVerificationRepo(CodeVerificationRequest codeVerificationRequest) async {
@@ -29,7 +30,7 @@ class ResetPasswordRepo {
       return ApiResult.success(response);
       
     } catch (e) {
-      return ApiResult.failure(e.toString());
+      return ApiResult.failure(ApiErrorHandler.handle(e));
   }
 
 
@@ -40,6 +41,6 @@ class ResetPasswordRepo {
       return ApiResult.success(response);
       
     } catch (e) {
-      return ApiResult.failure(e.toString());
+      return ApiResult.failure(ApiErrorHandler.handle(e));
     }
 }}

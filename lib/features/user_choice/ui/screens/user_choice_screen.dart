@@ -57,7 +57,7 @@ class UserChoiceScreen extends StatelessWidget {
                 const SizedBox(height: 10),
 
                  Text(
-                  'Sélectionnez votre rôle pour accéder à l’expérience qui vous correspond :',
+                  'Choisissez votre type de livreur :',
                   textAlign: TextAlign.left,
                      style: TextStyles.radioTitle.copyWith(
                        fontSize: 16,
@@ -87,7 +87,7 @@ class UserChoiceScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 12),
                         Text(
-                          'Livreur interne',
+                          'Interne',
 
                           style: TextStyle(
                             fontSize: 16,
@@ -121,7 +121,7 @@ class UserChoiceScreen extends StatelessWidget {
                         ),
                         SizedBox(width: 12),
                         Text(
-                          'Livreur indépendant',
+                          'Indépendant',
                           style: TextStyle(
                             fontSize: 16,
                             color: ColorsManager.primaryColorDark,

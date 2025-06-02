@@ -4,12 +4,12 @@ part 'phone_update_request.g.dart';
 
 @JsonSerializable()
 class PhoneUpdateRequest {
-  final String phoneNumber;
-  final String countryCode;
+  final String phone;
+  
 
   PhoneUpdateRequest({
-    required this.phoneNumber,
-    required this.countryCode,
+    required this.phone,
+    
   });
 
   factory PhoneUpdateRequest.fromJson(Map<String, dynamic> json) =>

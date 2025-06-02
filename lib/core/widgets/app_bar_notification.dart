@@ -18,12 +18,13 @@ class AppBarNotification extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: ColorsManager.backgroundColorSignupScreen,
       leading: IconButton(
         icon:
         const Icon(Icons.arrow_back_ios, color: ColorsManager.primaryColor),
         onPressed: () => context.pop(),
       ),
-      backgroundColor: ColorsManager.white,
+    
       actions: [
         Padding(
           padding: EdgeInsets.only(right: 12.w),

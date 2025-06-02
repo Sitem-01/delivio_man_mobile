@@ -1,9 +1,12 @@
 import 'dart:io';
 
+import 'package:delivio_delivery_man/core/networking/api_error_handler.dart';
+import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
 import 'package:delivio_delivery_man/core/networking/api_result.dart';
 import 'package:dio/dio.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
+import '../../../../core/helpers/app_string.dart';
 import '../models/signup_request.dart';
 import '../models/signup_response.dart';
 
@@ -19,7 +22,7 @@ class SignupRepo {
       final mimeType = lookupMimeType(file!.path);
 
       if (mimeType == null || (!mimeType.startsWith('image/') && !mimeType.startsWith('video/'))) {
-        return ApiResult.failure("Type de fichier invalide. Seules les images et vidéos sont acceptées.");
+        return ApiResult.failure(ApiErrorHandler.handle("Invalid file type. Only images and videos are allowed."));
       }
 
       final formData = FormData.fromMap({
@@ -50,12 +53,18 @@ class SignupRepo {
     } on DioException catch (e) {
       if (e is DioException) {
     print("🛑 DioException: ${e.response?.statusCode} - ${e.response?.data}");
-    return ApiResult.failure("Erreur ${e.response?.statusCode} : ${e.response?.data}");
+    return ApiResult.failure(ApiErrorHandler.handle(e));
   }
-  return ApiResult.failure("Erreur inattendue : $e");
+  return ApiResult.failure(ApiErrorHandler.handle(e));
+    } on SocketException {
+      print("🛑 Erreur de connexion : Vérifiez votre connexion Internet");
+      return ApiResult.failure(ApiErrorHandler.handle(SocketException));
+    } on FormatException {
+      print("🛑 Erreur de format : Réponse du serveur invalide");
+      return ApiResult.failure(ApiErrorHandler.handle(FormatException));
     } catch (e) {
       print("🛑 Erreur inattendue: $e");
-      return ApiResult.failure("Erreur inattendue : $e");
+      return ApiResult.failure(ApiErrorHandler.handle(e));
     }
   }
 }

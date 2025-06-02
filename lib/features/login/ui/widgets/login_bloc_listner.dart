@@ -1,4 +1,4 @@
-
+/* 
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,8 +36,8 @@ class LoginBlocListener extends StatelessWidget {
           print("Login successful: ${loginResponse.toString()}");
             context.pushNamed(Routes.localisationScreen);
           },
-          error: (errorMessage) {
-            setupErrorState(context, errorMessage);
+          loginError: (errorMessage) {
+            setupErrorState(context,  );
           }, initial: () {  },
         );
       },
@@ -55,4 +55,4 @@ class LoginBlocListener extends StatelessWidget {
       ),
     );
   }
-}
+} */

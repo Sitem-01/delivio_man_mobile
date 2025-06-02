@@ -21,7 +21,7 @@ mixin _$SignupState<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) =>
       throw _privateConstructorUsedError;
@@ -30,7 +30,7 @@ mixin _$SignupState<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) =>
       throw _privateConstructorUsedError;
@@ -39,7 +39,7 @@ mixin _$SignupState<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) =>
@@ -133,7 +133,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) {
     return initial();
@@ -145,7 +145,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) {
     return initial?.call();
@@ -157,7 +157,7 @@ class _$InitialImpl<T> implements _Initial<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
@@ -253,7 +253,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) {
     return loading();
@@ -265,7 +265,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) {
     return loading?.call();
@@ -277,7 +277,7 @@ class _$LoadingImpl<T> implements Loading<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
@@ -400,7 +400,7 @@ class _$SuccessImpl<T> implements Success<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) {
     return success(data);
@@ -412,7 +412,7 @@ class _$SuccessImpl<T> implements Success<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) {
     return success?.call(data);
@@ -424,7 +424,7 @@ class _$SuccessImpl<T> implements Success<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
@@ -490,7 +490,7 @@ abstract class _$$ErrorImplCopyWith<T, $Res> {
           _$ErrorImpl<T> value, $Res Function(_$ErrorImpl<T>) then) =
       __$$ErrorImplCopyWithImpl<T, $Res>;
   @useResult
-  $Res call({String error});
+  $Res call({ApiErrorModel error});
 }
 
 /// @nodoc
@@ -510,7 +510,7 @@ class __$$ErrorImplCopyWithImpl<T, $Res>
       error: null == error
           ? _value.error
           : error // ignore: cast_nullable_to_non_nullable
-              as String,
+              as ApiErrorModel,
     ));
   }
 }
@@ -521,7 +521,7 @@ class _$ErrorImpl<T> implements Error<T> {
   const _$ErrorImpl({required this.error});
 
   @override
-  final String error;
+  final ApiErrorModel error;
 
   @override
   String toString() {
@@ -551,7 +551,7 @@ class _$ErrorImpl<T> implements Error<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) {
     return error(this.error);
@@ -563,7 +563,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) {
     return error?.call(this.error);
@@ -575,7 +575,7 @@ class _$ErrorImpl<T> implements Error<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
@@ -627,9 +627,9 @@ class _$ErrorImpl<T> implements Error<T> {
 }
 
 abstract class Error<T> implements SignupState<T> {
-  const factory Error({required final String error}) = _$ErrorImpl<T>;
+  const factory Error({required final ApiErrorModel error}) = _$ErrorImpl<T>;
 
-  String get error;
+  ApiErrorModel get error;
   @JsonKey(ignore: true)
   _$$ErrorImplCopyWith<T, _$ErrorImpl<T>> get copyWith =>
       throw _privateConstructorUsedError;
@@ -703,7 +703,7 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(T data) success,
-    required TResult Function(String error) error,
+    required TResult Function(ApiErrorModel error) error,
     required TResult Function(File? profile) imageUpdated,
   }) {
     return imageUpdated(profile);
@@ -715,7 +715,7 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(T data)? success,
-    TResult? Function(String error)? error,
+    TResult? Function(ApiErrorModel error)? error,
     TResult? Function(File? profile)? imageUpdated,
   }) {
     return imageUpdated?.call(profile);
@@ -727,7 +727,7 @@ class _$ImageUpdatedImpl<T> implements ImageUpdated<T> {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(T data)? success,
-    TResult Function(String error)? error,
+    TResult Function(ApiErrorModel error)? error,
     TResult Function(File? profile)? imageUpdated,
     required TResult orElse(),
   }) {
