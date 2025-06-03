@@ -1,12 +1,15 @@
 import 'package:delivio_delivery_man/core/helpers/app_string.dart';
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
+import 'package:delivio_delivery_man/core/widgets/loading_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/helpers/path_images.dart';
 import '../../../../core/theming/colors.dart';
 import '../../../../core/widgets/app_dialog.dart';
+import '../../../../core/widgets/app_main_button.dart';
+import '../../../../core/widgets/steup.dart';
 import '../../logic/reset_password_cubit.dart';
 import '../../logic/reset_password_state.dart';
 
@@ -22,30 +25,38 @@ class ResetPasswordListner extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<ResetPasswordCubit, ResetPasswordState>(
       listenWhen: (previous, current) =>
-          current is Loading || current is Success || current is Error,
+          current is Loading ||
+          current is Success ||
+          current is ResendSuccess ||
+          current is Error,
       listener: (context, state) {
         state.whenOrNull(
           loading: () {
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder: (context) => const Center(
-                child: CircularProgressIndicator(
-                  color: ColorsManager.primaryColor,
-                ),
-              ),
-            );
+            const LoadingWidget();
           },
           success: (_) {
             context.pushNamed(navigateTo);
           },
-          error: (errorMessage) {
+          resendSuccess: (_) {
             showDialog(
               context: context,
               builder: (context) => AppDialog(
                 title: Image.asset(PathImages.pathImageWarning,
                     height: 70, width: 70),
-                content: errorMessage
+                content: 'Le code OTP a été envoyé avec succès.',
+                button: AppMainButton(
+                  buttonText: "Fermer",
+                  onPressed: () {
+                    Navigator.of(context)
+                        .pop(); // ou context.pop() si tu utilises GoRouter
+                  },
+                ),
+              ),
+            );
+          },
+          error: (errorMessage) {
+            setupError(
+                context, errorMessage, errorMessage
                         .getAllErrorMessages()
                         .contains(MessageBackEnd.emailInvalid)
                     ? AppString.resetPasswordErrorEmailInvalid
@@ -54,8 +65,10 @@ class ResetPasswordListner extends StatelessWidget {
                             .contains(MessageBackEnd.resetPasswordInvalidOtp)
                         ? AppString.resetPasswordErrorCodeInvalid
                         : errorMessage.getAllErrorMessages(),
-              ),
-            );
+                onPressed: () {
+              context.pop();
+            });
+           
           },
         );
       },

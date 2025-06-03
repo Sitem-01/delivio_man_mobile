@@ -25,7 +25,7 @@ class SignupBlocListener extends StatelessWidget {
             const LoadingWidget() ;
           },
           success: (signupResponse) {
-            setupSucess(context, signupResponse , onPressed: () {
+            setupSucess(context, apiErrorModel: signupResponse, onPressed: () {
               context.pushNamed(Routes.loginScreen);
             });
           },

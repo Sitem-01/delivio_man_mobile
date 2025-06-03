@@ -1,5 +1,6 @@
 library intl_phone_field;
 
+import 'package:delivio_delivery_man/core/helpers/app_string.dart';
 import 'package:delivio_delivery_man/core/helpers/extensions.dart';
 import 'package:delivio_delivery_man/core/helpers/path_images.dart';
 import 'package:delivio_delivery_man/core/helpers/regex.dart';
@@ -160,7 +161,7 @@ class _ProfileEditFormState extends State<ProfileEditForm> {
             setupError(
               context,
               error,
-              error.getAllErrorMessages() ??
+              error.getAllErrorMessages().contains(MessageBackEnd.jwtExpired) ? AppString.jwtInvalid  :"Une erreur est survenue. Veuillez réessayer."
                   "Une erreur est survenue. Veuillez réessayer.",
               onPressed: () {
                 context.pop();

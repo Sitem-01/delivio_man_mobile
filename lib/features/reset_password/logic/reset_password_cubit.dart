@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:delivio_delivery_man/core/networking/api_error_model.dart';
+import 'package:delivio_delivery_man/core/utils/shared_prefs_helper.dart';
 import 'package:delivio_delivery_man/features/reset_password/logic/reset_password_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -154,13 +155,15 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
     try {
       final response = await _resetPasswordRepo.sendEmailRepo(
         CheckEmailRequest(
-          email: emailController.text,
+          email: SharedPreferencesHelper().getString('email').toString()
+              ,
         ),
       );
 
       response.when(
+      
         success: (checkEmailResponse) {
-          email = emailController.text;
+           print("Resend success: $checkEmailResponse");
           emit(ResetPasswordState.resendSuccess(checkEmailResponse));
         },
         failure: (error) {

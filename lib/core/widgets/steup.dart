@@ -25,12 +25,12 @@ void setupError(BuildContext context, ApiErrorModel apiErrorModel, String conten
   );
 }
 
-void setupSucess(BuildContext context, ApiErrorModel apiErrorModel, {VoidCallback? onPressed}) {
+void setupSucess(BuildContext context,  { ApiErrorModel? apiErrorModel ,VoidCallback? onPressed}) {
   showDialog(
     context: context,
     builder: (context) => AppDialog(
       title: Image.asset(PathImages.pathImageWarning, height: 70, width: 70),
-      content: apiErrorModel.getAllErrorMessages(),
+      content: apiErrorModel!.getAllErrorMessages().toString(),
       button: AppMainButton(
         buttonText: "Fermer",
         onPressed: () {

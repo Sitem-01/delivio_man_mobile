@@ -18,6 +18,7 @@ class MessageBackEnd {
   static const String jwtExpired = "jwt expired";
   static const String emailInvalid = "email_not_registered";
   static const String resetPasswordInvalidOtp = "invalid_otp";
-     
+  static const String passwordResetSuccessfully = "Password reset successfully";
+
 }
   
