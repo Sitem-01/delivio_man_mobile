@@ -99,7 +99,7 @@ abstract class ApiService {
   );
 
   //update phone
-  @PATCH(ApiConstants.updatePhone)
+  @PATCH(ApiConstants.updatePhone )
   @retrofit.Headers({
     'Content-Type': 'application/json',
     'Authorization':
